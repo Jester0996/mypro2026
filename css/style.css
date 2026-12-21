@@ -528,6 +528,7 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
 /* Карточка портфолио сохраняет эффект наведения после появления */
 .js .portfolio-item.aos-animate:hover { transform: translateY(-5px); }
 
+
 /* ========== Responsive ========== */
 @media (max-width: 1024px) {
   .home-container { grid-template-columns: 1fr; text-align: center; gap: 4rem; }

@@ -1,0 +1,29 @@
+{
+  "version": 5,
+  "name": "port2026",
+  "request": "Привет! Скажи,пожалуйста, что улучшить надо для портфолио.",
+  "target": {
+    "kind": "none"
+  },
+  "stack": "Plain HTML and CSS",
+  "status": "ready",
+  "note": "Ready: you called it done. Everything so far is kept; a new message carries on from here.",
+  "created_ms": 1796202516764,
+  "updated_ms": 1796202526177,
+  "checks": [],
+  "agent_session": null,
+  "agent_session_by": "copilot",
+  "capture_deep": true,
+  "allowed_actions": [],
+  "last_reply": "",
+  "asset_budget_usd": 5.0,
+  "generate_assets": false,
+  "app_in_root": true,
+  "start_files": [
+    ".git",
+    "css",
+    "img",
+    "index.html",
+    "js"
+  ]
+}

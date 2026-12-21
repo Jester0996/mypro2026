@@ -1,0 +1,22 @@
+--- Craft Anything 0.6.1: a run started 2026-12-02 09:08:38 UTC ---
+09:08:38 stage Getting the builder ready…
+09:08:38 stage Building the first version…
+09:08:38 note  Starting GitHub Copilot…
+09:08:38 note  Usage totals are unavailable over ACP. Check usage and billing in the agent CLI.
+09:08:38 out   GitHub Copilot CLI was not found. Run copilot in a terminal to install it, or see https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
+09:08:38 ERROR GitHub Copilot stopped unexpectedly. GitHub Copilot CLI was not found. Run copilot in a terminal to install it, or see https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
+09:08:38 ERROR Check that GitHub Copilot is installed and signed in. To test it, run: copilot --version What ran: copilot --disable-builtin-mcps --no-ask-user --no-auto-update --no-custom-instructions --secret-env-vars=<hidden> <11386 characters left out> --allow-tool=craft-anything --acp --stdio <338 characters left out>
+09:08:38 ERROR Details: C:\Users\Коля\AppData\Roaming\craft-anything\logs\agent-2026-12-02-090838-15828-0.log
+09:08:38 note  The builder's turn ended (0 tokens in, 0 out)
+09:08:38 ERROR GitHub Copilot stopped unexpectedly. GitHub Copilot CLI was not found. Run copilot in a terminal to install it, or see https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli. Check that GitHub Copilot is installed and signed in. To test it, run: copilot --version What ran: copilot --disable-builtin-mcps --no-ask-user --no-auto-update --no-custom-instructions --secret-env-vars=<hidden> <11386 characters left out> --allow-tool=craft-anything --acp --stdio <338 characters left out>
+--- Craft Anything 0.6.1: a run started 2026-12-02 09:08:44 UTC ---
+09:08:44 stage Getting the builder ready…
+09:08:44 stage Building the first version…
+09:08:44 note  Starting GitHub Copilot…
+09:08:44 note  Usage totals are unavailable over ACP. Check usage and billing in the agent CLI.
+09:08:44 out   GitHub Copilot CLI was not found. Run copilot in a terminal to install it, or see https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
+09:08:44 ERROR GitHub Copilot stopped unexpectedly. GitHub Copilot CLI was not found. Run copilot in a terminal to install it, or see https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
+09:08:44 ERROR Check that GitHub Copilot is installed and signed in. To test it, run: copilot --version What ran: copilot --disable-builtin-mcps --no-ask-user --no-auto-update --no-custom-instructions --secret-env-vars=<hidden> <11386 characters left out> --allow-tool=craft-anything --acp --stdio <338 characters left out>
+09:08:44 ERROR Details: C:\Users\Коля\AppData\Roaming\craft-anything\logs\agent-2026-12-02-090844-15828-1.log
+09:08:44 note  The builder's turn ended (0 tokens in, 0 out)
+09:08:44 ERROR GitHub Copilot stopped unexpectedly. GitHub Copilot CLI was not found. Run copilot in a terminal to install it, or see https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli. Check that GitHub Copilot is installed and signed in. To test it, run: copilot --version What ran: copilot --disable-builtin-mcps --no-ask-user --no-auto-update --no-custom-instructions --secret-env-vars=<hidden> <11386 characters left out> --allow-tool=craft-anything --acp --stdio <338 characters left out>
