@@ -101,11 +101,11 @@
         </div>
         <div class="home-stats" data-aos="fade-up" data-aos-delay="400">
           <div class="stat-item">
-            <span class="stat-number" data-count="11">11</span>
+            <span class="stat-number" data-total="all" data-count="13">13</span>
             <span class="stat-label">работ в портфолио</span>
           </div>
           <div class="stat-item">
-            <span class="stat-number" data-count="5">5</span>
+            <span class="stat-number" data-total="react" data-count="7">7</span>
             <span class="stat-label">проектов на React</span>
           </div>
         </div>
@@ -415,9 +415,56 @@
         <button class="filter-btn" type="button" data-filter="landing" aria-pressed="false">Лендинги</button>
       </div>
 
-      <div class="portfolio-grid">
+      <div class="portfolio-grid" id="portfolio-grid">
 
+        <!-- Порядок важен: первые три карточки видны сразу, остальные открываются кнопкой -->
         <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="0">
+  <div class="portfolio-image">
+    <img
+      src="img/all/locevo3.png"
+      alt="Главная страница сайта инклюзивного кафе «Лосево»"
+      loading="lazy"
+    >
+
+    <div class="portfolio-overlay">
+      <div class="portfolio-content">
+        <span class="portfolio-category">UX / Авторский проект</span>
+
+        <h3 class="portfolio-title">Лосево — инклюзивное кафе</h3>
+
+        <p class="portfolio-desc">
+          Адаптивный сайт инклюзивного кафе с поддержкой скринридеров,
+          клавиатурной навигацией, настройками для слабовидящих
+          и продуманным пользовательским интерфейсом.
+        </p>
+
+        <div class="portfolio-tags">
+          <span>React</span>
+          <span>Vite</span>
+          <span>SCSS</span>
+          <span>WCAG 2.2</span>
+          <span>Accessibility</span>
+          <span>Responsive</span>
+        </div>
+
+        <div class="portfolio-links">
+          <a
+            href="https://disability-support-web.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="portfolio-link"
+            aria-label="Демо сайта инклюзивного кафе Лосево (откроется в новой вкладке)"
+          >
+            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+            <span>Демо</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+        <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="100">
           <div class="portfolio-image">
             <img src="img/all/a11y-ui-kit.png" alt="Скриншот демо-страницы a11y-ui-kit: кнопки, диалог, вкладки и поле ввода" loading="lazy">
             <div class="portfolio-overlay">
@@ -436,28 +483,7 @@
           </div>
         </article>
 
-
-
         <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="200">
-          <div class="portfolio-image">
-            <img src="img/all/avto.jpg.png" alt="Скриншот проекта Auth Flow: форма входа и регистрации" loading="lazy">
-            <div class="portfolio-overlay">
-              <div class="portfolio-content">
-                <span class="portfolio-category">React</span>
-                <h3 class="portfolio-title">Auth Flow</h3>
-                <p class="portfolio-desc">Форма регистрации и входа на React и TypeScript с валидацией полей</p>
-                <div class="portfolio-tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Validation</span></div>
-                <div class="portfolio-links">
-                  <a href="https://pro1-red.vercel.app/" target="_blank" rel="noopener" class="portfolio-link" aria-label="Демо проекта Auth Flow (откроется в новой вкладке)">
-                    <i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Демо</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="100">
   <div class="portfolio-image">
     <img
       src="img/all/subtitles.png"
@@ -504,18 +530,17 @@
   </div>
 </article>
 
-
         <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="0">
           <div class="portfolio-image">
-            <img src="img/all/shop.png" alt="Скриншот проекта React Shop" loading="lazy">
+            <img src="img/all/avto.jpg.png" alt="Скриншот проекта Auth Flow: форма входа и регистрации" loading="lazy">
             <div class="portfolio-overlay">
               <div class="portfolio-content">
                 <span class="portfolio-category">React</span>
-                <h3 class="portfolio-title">React Shop</h3>
-                <p class="portfolio-desc">SPA-магазин на React/Vite с роутингом и состоянием</p>
-                <div class="portfolio-tags"><span>React</span><span>Vite</span><span>CSS</span></div>
+                <h3 class="portfolio-title">Auth Flow</h3>
+                <p class="portfolio-desc">Форма регистрации и входа на React и TypeScript с валидацией полей</p>
+                <div class="portfolio-tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Validation</span></div>
                 <div class="portfolio-links">
-                  <a href="https://chicken-shop-blush.vercel.app/" target="_blank" rel="noopener" class="portfolio-link" aria-label="Демо проекта React Shop (откроется в новой вкладке)">
+                  <a href="https://pro1-red.vercel.app/" target="_blank" rel="noopener" class="portfolio-link" aria-label="Демо проекта Auth Flow (откроется в новой вкладке)">
                     <i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Демо</span>
                   </a>
                 </div>
@@ -523,73 +548,8 @@
             </div>
           </div>
         </article>
-
-        <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="0">
-  <div class="portfolio-image">
-    <img
-      src="img/all/locevo3.png"
-      alt="Главная страница сайта инклюзивного кафе «Лосево»"
-      loading="lazy"
-    >
-
-    <div class="portfolio-overlay">
-      <div class="portfolio-content">
-        <span class="portfolio-category">UX / Accessibility</span>
-
-        <h3 class="portfolio-title">Лосево — инклюзивное кафе</h3>
-
-        <p class="portfolio-desc">
-          Адаптивный сайт инклюзивного кафе с поддержкой скринридеров,
-          клавиатурной навигацией, настройками для слабовидящих
-          и продуманным пользовательским интерфейсом.
-        </p>
-
-        <div class="portfolio-tags">
-          <span>React</span>
-          <span>Vite</span>
-          <span>SCSS</span>
-          <span>WCAG 2.2</span>
-          <span>Accessibility</span>
-          <span>Responsive</span>
-        </div>
-
-        <div class="portfolio-links">
-          <a
-            href="https://disability-support-web.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="portfolio-link"
-            aria-label="Демо сайта инклюзивного кафе Лосево (откроется в новой вкладке)"
-          >
-            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-            <span>Демо</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</article>
 
         <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="100">
-          <div class="portfolio-image">
-            <img src="img/all/project-03.jpg" alt="Скриншот SPA-приложения React App" loading="lazy">
-            <div class="portfolio-overlay">
-              <div class="portfolio-content">
-                <span class="portfolio-category">React</span>
-                <h3 class="portfolio-title">React App</h3>
-                <p class="portfolio-desc">SPA-приложение на React</p>
-                <div class="portfolio-tags"><span>React</span><span>JS</span><span>CSS</span></div>
-                <div class="portfolio-links">
-                  <a href="https://jester0996.github.io/react-M/" target="_blank" rel="noopener" class="portfolio-link" aria-label="Демо проекта React App (откроется в новой вкладке)">
-                    <i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Демо</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-                <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="100">
           <div class="portfolio-image">
             <img src="img/all/movie.png" alt="Скриншот проекта Movie: каталог фильмов" loading="lazy">
             <div class="portfolio-overlay">
@@ -608,17 +568,17 @@
           </div>
         </article>
 
-        <article class="portfolio-item" data-category="web" data-aos="fade-up" data-aos-delay="200">
+        <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="200">
           <div class="portfolio-image">
-            <img src="img/all/metall.png" alt="Скриншот проекта StellageMarket: магазин фурнитуры" loading="lazy">
+            <img src="img/all/shop.png" alt="Скриншот проекта React Shop" loading="lazy">
             <div class="portfolio-overlay">
               <div class="portfolio-content">
-                <span class="portfolio-category">Магазин</span>
-                <h3 class="portfolio-title">StellageMarket</h3>
-                <p class="portfolio-desc">Магазин фурнитуры: фильтрация, корзина, избранное</p>
-                <div class="portfolio-tags"><span>HTML</span><span>JS</span><span>CSS</span></div>
+                <span class="portfolio-category">React</span>
+                <h3 class="portfolio-title">React Shop</h3>
+                <p class="portfolio-desc">SPA-магазин на React/Vite с роутингом и состоянием</p>
+                <div class="portfolio-tags"><span>React</span><span>Vite</span><span>CSS</span></div>
                 <div class="portfolio-links">
-                  <a href="https://jester0996.github.io/metal/" target="_blank" rel="noopener" class="portfolio-link" aria-label="Демо проекта StellageMarket (откроется в новой вкладке)">
+                  <a href="https://chicken-shop-blush.vercel.app/" target="_blank" rel="noopener" class="portfolio-link" aria-label="Демо проекта React Shop (откроется в новой вкладке)">
                     <i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Демо</span>
                   </a>
                 </div>
@@ -628,25 +588,6 @@
         </article>
 
         <article class="portfolio-item" data-category="web" data-aos="fade-up" data-aos-delay="0">
-          <div class="portfolio-image">
-            <img src="img/all/foto.png" alt="Скриншот сайта фотографа" loading="lazy">
-            <div class="portfolio-overlay">
-              <div class="portfolio-content">
-                <span class="portfolio-category">Многостраничный</span>
-                <h3 class="portfolio-title">Photographer</h3>
-                <p class="portfolio-desc">Сайт фотографа на HTML, CSS и JavaScript</p>
-                <div class="portfolio-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
-                <div class="portfolio-links">
-                  <a href="https://jester0996.github.io/photographer/" target="_blank" rel="noopener" class="portfolio-link" aria-label="Демо проекта Photographer (откроется в новой вкладке)">
-                    <i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Демо</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="portfolio-item" data-category="web" data-aos="fade-up" data-aos-delay="100">
           <div class="portfolio-image">
             <img src="img/all/email.png" alt="Скриншот HTML-письма Email Template" loading="lazy">
             <div class="portfolio-overlay">
@@ -665,6 +606,67 @@
           </div>
         </article>
 
+        <article class="portfolio-item" data-category="web" data-aos="fade-up" data-aos-delay="100">
+          <div class="portfolio-image">
+            <img src="img/all/metall.png" alt="Скриншот проекта StellageMarket: магазин фурнитуры" loading="lazy">
+            <div class="portfolio-overlay">
+              <div class="portfolio-content">
+                <span class="portfolio-category">Магазин</span>
+                <h3 class="portfolio-title">StellageMarket</h3>
+                <p class="portfolio-desc">Магазин фурнитуры: фильтрация, корзина, избранное</p>
+                <div class="portfolio-tags"><span>HTML</span><span>JS</span><span>CSS</span></div>
+                <div class="portfolio-links">
+                  <a href="https://jester0996.github.io/metal/" target="_blank" rel="noopener" class="portfolio-link" aria-label="Демо проекта StellageMarket (откроется в новой вкладке)">
+                    <i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Демо</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="web" data-aos="fade-up" data-aos-delay="200">
+          <div class="portfolio-image">
+            <img src="img/all/foto.png" alt="Скриншот сайта фотографа" loading="lazy">
+            <div class="portfolio-overlay">
+              <div class="portfolio-content">
+                <span class="portfolio-category">Многостраничный</span>
+                <h3 class="portfolio-title">Photographer</h3>
+                <p class="portfolio-desc">Сайт фотографа на HTML, CSS и JavaScript</p>
+                <div class="portfolio-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+                <div class="portfolio-links">
+                  <a href="https://jester0996.github.io/photographer/" target="_blank" rel="noopener" class="portfolio-link" aria-label="Демо проекта Photographer (откроется в новой вкладке)">
+                    <i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Демо</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="0">
+          <div class="portfolio-image">
+            <img src="img/all/project-03.jpg" alt="Скриншот SPA-приложения React App" loading="lazy">
+            <div class="portfolio-overlay">
+              <div class="portfolio-content">
+                <span class="portfolio-category">React</span>
+                <h3 class="portfolio-title">React App</h3>
+                <p class="portfolio-desc">SPA-приложение на React</p>
+                <div class="portfolio-tags"><span>React</span><span>JS</span><span>CSS</span></div>
+                <div class="portfolio-links">
+                  <a href="https://jester0996.github.io/react-M/" target="_blank" rel="noopener" class="portfolio-link" aria-label="Демо проекта React App (откроется в новой вкладке)">
+                    <i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Демо</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="portfolio-more">
+        <button class="btn btn-outline" type="button" id="portfolio-more" aria-controls="portfolio-grid" aria-expanded="false" hidden></button>
       </div>
 
       <!-- Каталог лендингов: лендинги интересны в первую очередь вёрсткой и дизайном, поэтому собраны в одном блоке -->
@@ -847,7 +849,8 @@
       <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2"></circle>
     </svg>
   </button>
-
-  <script src="js/main.js" defer></script>
+<!-- 
+  <script src="js/main.js" defer></script> -->
+  <script src="js/main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

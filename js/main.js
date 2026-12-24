@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollHandler();
   initTyping();
   initAnimations();
+  initCascade();
   initCounters();
   initPortfolioFilter();
   initContactForm();
@@ -58,6 +59,27 @@ function initMobileMenu() {
   });
 }
 
+// ========== Линия «Мой путь» рисуется при прокрутке ==========
+function createTimelineDrawer() {
+  const track = document.querySelector('.timeline-track');
+  if (!track || reduceMotion) return () => {};
+
+  const items = track.querySelectorAll('.timeline-item');
+  track.classList.add('is-drawing');
+
+  return () => {
+    const pencil = window.innerHeight * 0.65; // линия дорисовывается чуть ниже середины экрана
+    const rect = track.getBoundingClientRect();
+    const progress = Math.min(Math.max((pencil - rect.top) / rect.height, 0), 1);
+    track.style.setProperty('--timeline-progress', progress);
+
+    items.forEach(item => {
+      const dot = item.querySelector('.timeline-dot');
+      item.classList.toggle('is-lit', dot.getBoundingClientRect().top < pencil);
+    });
+  };
+}
+
 // ========== Шапка, прогресс прокрутки и активный пункт меню ==========
 function updateActiveLink(scrollY) {
   let currentId = '';
@@ -77,6 +99,7 @@ function updateActiveLink(scrollY) {
 
 function initScrollHandler() {
   let ticking = false;
+  const drawTimeline = createTimelineDrawer();
 
   const update = () => {
     const y = window.scrollY;
@@ -89,17 +112,20 @@ function initScrollHandler() {
       progressCircle.style.strokeDashoffset = PROGRESS_LENGTH - progress * PROGRESS_LENGTH;
     }
 
+    drawTimeline();
     updateActiveLink(y);
     ticking = false;
   };
 
   // Один обработчик с requestAnimationFrame вместо нескольких без ограничения частоты
-  window.addEventListener('scroll', () => {
+  const schedule = () => {
     if (!ticking) {
       ticking = true;
       requestAnimationFrame(update);
     }
-  }, { passive: true });
+  };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
 
   scrollTopBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -162,6 +188,35 @@ function initAnimations() {
   elements.forEach(el => observer.observe(el));
 }
 
+// ========== Каскад: элементы внутри блока выходят по очереди ==========
+function initCascade() {
+  if (reduceMotion || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+
+  const groups = document.querySelectorAll('.skill-tags, .about-value__list, .about-info-grid, .landing-catalog__list');
+  const waiting = new Map();
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      waiting.get(entry.target).forEach(animation => animation.play());
+      obs.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+
+  groups.forEach(group => {
+    const animations = [...group.children].map((child, index) => {
+      const animation = child.animate(
+        [{ opacity: 0, transform: 'translateY(16px) scale(0.9)' }, { opacity: 1, transform: 'none' }],
+        { duration: 450, delay: 150 + index * 90, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' }
+      );
+      animation.pause(); // элемент ждёт скрытым, пока блок не появится на экране
+      return animation;
+    });
+    waiting.set(group, animations);
+    observer.observe(group);
+  });
+}
+
 // ========== Счётчики в hero ==========
 function animateCount(el) {
   const target = Number(el.dataset.count);
@@ -178,11 +233,27 @@ function animateCount(el) {
   requestAnimationFrame(frame);
 }
 
+// Числа считаются по карточкам на странице: после добавления проекта их не нужно менять вручную
+function updateTotals(counters) {
+  const totals = {
+    all: document.querySelectorAll('.portfolio-item, .landing-card').length,
+    react: document.querySelectorAll('.portfolio-item[data-category="react"]').length
+  };
+
+  counters.forEach(counter => {
+    counter.dataset.count = totals[counter.dataset.total];
+    counter.textContent = counter.dataset.count;
+  });
+}
+
 function initCounters() {
   const stats = document.querySelector('.home-stats');
-  if (!stats || reduceMotion || !('IntersectionObserver' in window)) return;
+  if (!stats) return;
 
-  const counters = stats.querySelectorAll('.stat-number[data-count]');
+  const counters = stats.querySelectorAll('.stat-number[data-total]');
+  updateTotals(counters);
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+
   counters.forEach(counter => { counter.textContent = '0'; });
 
   const observer = new IntersectionObserver((entries, obs) => {
@@ -194,15 +265,62 @@ function initCounters() {
   observer.observe(stats);
 }
 
-// ========== Фильтр портфолио ==========
+// ========== Фильтр портфолио и кнопка «Показать ещё» ==========
+const VISIBLE_PROJECTS = 3; // сколько карточек видно сразу во вкладке «Все»
+
 function initPortfolioFilter() {
   const buttons = document.querySelectorAll('.filter-btn');
-  // Фильтр управляет и карточками проектов, и блоком «Каталог лендингов»
-  const items = document.querySelectorAll('.portfolio-item, .landing-catalog');
+  const cards = document.querySelectorAll('.portfolio-item');
+  const catalog = document.querySelector('.landing-catalog');
+  const moreBtn = document.getElementById('portfolio-more');
+  const hiddenCount = Math.max(cards.length - VISIBLE_PROJECTS, 0);
+
+  let filter = 'all';
+  let expanded = false;
+
+  const render = () => {
+    cards.forEach((card, index) => {
+      const match = filter === 'all' || card.dataset.category === filter;
+      const collapsed = filter === 'all' && !expanded && index >= VISIBLE_PROJECTS;
+      card.classList.toggle('hidden', !match || collapsed);
+    });
+
+    // Фильтр управляет и блоком «Каталог лендингов»
+    catalog.classList.toggle('hidden', filter !== 'all' && catalog.dataset.category !== filter);
+
+    moreBtn.hidden = filter !== 'all' || hiddenCount === 0;
+    moreBtn.textContent = expanded ? 'Свернуть' : `Показать ещё (${hiddenCount})`;
+    moreBtn.setAttribute('aria-expanded', String(expanded));
+  };
+
+  // Плавная перестановка (View Transitions). Где её нет, карточки переключаются сразу
+  let running = 0;
+  const animateChange = (change) => {
+    if (reduceMotion || !document.startViewTransition) {
+      change();
+      return;
+    }
+
+    // Имена выдаются только на время перехода: постоянное имя у шапки отключило бы её размытие.
+    // Шапка и кнопка «наверх» в списке, чтобы карточки не пролетали поверх них
+    const moving = [...cards, catalog, moreBtn, header, scrollTopBtn];
+    moving.forEach((el, index) => { el.style.viewTransitionName = `move-${index}`; });
+    running += 1;
+
+    const transition = document.startViewTransition(() => {
+      [...cards, catalog].forEach(el => el.classList.add('aos-animate'));
+      change();
+    });
+
+    transition.finished.finally(() => {
+      running -= 1;
+      if (running === 0) moving.forEach(el => { el.style.viewTransitionName = ''; });
+    });
+  };
 
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
+      filter = btn.dataset.filter;
 
       buttons.forEach(b => {
         const isActive = b === btn;
@@ -210,12 +328,20 @@ function initPortfolioFilter() {
         b.setAttribute('aria-pressed', String(isActive));
       });
 
-      items.forEach(item => {
-        const match = filter === 'all' || item.dataset.category === filter;
-        item.classList.toggle('hidden', !match);
-      });
+      animateChange(render);
     });
   });
+
+  moreBtn.addEventListener('click', () => {
+    expanded = !expanded;
+    animateChange(() => {
+      render();
+      // После сворачивания кнопка могла уехать за экран, возвращаем её в зону видимости
+      if (!expanded) moreBtn.scrollIntoView({ behavior: 'instant', block: 'center' });
+    });
+  });
+
+  render();
 }
 
 // ========== Форма обратной связи (Formspree) ==========

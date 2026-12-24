@@ -321,6 +321,16 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
   font-size: 1.2rem; border-radius: var(--radius-sm);
 }
 
+/* Линия рисуется по мере прокрутки. Класс is-drawing ставит скрипт, без него всё выглядит как обычно */
+.timeline-track.is-drawing::before { background: var(--border-hover); }
+.timeline-track.is-drawing::after {
+  content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--primary);
+  transform: translateX(-50%) scaleY(var(--timeline-progress, 0)); transform-origin: top;
+}
+.timeline-track.is-drawing .timeline-dot { background: var(--bg-dark); border-color: var(--text-muted); box-shadow: none; animation: none; }
+.timeline-track.is-drawing .is-lit .timeline-dot { background: var(--primary); border-color: var(--bg-dark); transform: translateX(-50%) scale(1.25); }
+.timeline-track.is-drawing .is-lit .timeline-dot--current { box-shadow: 0 0 0 4px rgba(16,185,129,0.3); animation: pulseDot 2s ease-in-out infinite; }
+
 /* ========== Portfolio Section ========== */
 .portfolio { padding: 10rem 0; background: var(--bg-darker); }
 .portfolio-filter { display: flex; justify-content: center; gap: 1rem; margin-bottom: 4rem; flex-wrap: wrap; }
@@ -339,6 +349,9 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
 }
 .portfolio-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg), var(--shadow-glow); border-color: var(--primary); }
 .portfolio-item.hidden, .landing-catalog.hidden { display: none; }
+.portfolio-more { display: flex; justify-content: center; margin-top: 3rem; }
+/* Скорость перестановки карточек при фильтре и «Показать ещё» */
+::view-transition-group(*) { animation-duration: 0.45s; }
 .portfolio-image { position: relative; overflow: hidden; }
 .portfolio-image img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; transition: transform var(--transition-slow); }
 .portfolio-item:hover .portfolio-image img { transform: scale(1.1); }
@@ -546,6 +559,7 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
 
   /* Timeline */
   .timeline-track::before { left: 20px; }
+  .timeline-track.is-drawing::after { left: 20px; }
   .timeline-item { padding-right: 0; padding-left: 5.5rem; justify-content: flex-start; }
   .timeline-item--right { padding-left: 5.5rem; }
   .timeline-dot { left: 20px; }
@@ -661,7 +675,6 @@ button { border: none; background: none; cursor: pointer; font-family: inherit; 
   .navbar { height: 100dvh; }
 }
 
-/* ========== Правки ноября 2026 ========== */
 
 /* Hero: имя видно с первого экрана; роль печатается отдельной строкой и не переносится по дефису */
 .home-hello { display: block; font-size: max(1.4rem, 0.32em); font-weight: 500; line-height: 1.4; color: var(--text-secondary); margin-bottom: 0.8rem; }
