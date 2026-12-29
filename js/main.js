@@ -1,3 +1,33 @@
+// ========== Тексты интерфейса ==========
+// Язык берётся из <html lang>: русские страницы лежат в корне, английские в папке en/
+const I18N = {
+  ru: {
+    openMenu: 'Открыть меню',
+    closeMenu: 'Закрыть меню',
+    role: 'frontend-разработчик',
+    less: 'Свернуть',
+    more: (count) => `Показать ещё (${count})`,
+    required: 'Это поле обязательно',
+    email: 'Введите корректный email',
+    minLength: (n) => `Минимум ${n} ${pluralize(n, 'символ', 'символа', 'символов')}`,
+    sending: 'Отправка',
+    send: 'Отправить сообщение'
+  },
+  en: {
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    role: 'frontend developer',
+    less: 'Show less',
+    more: (count) => `Show more (${count})`,
+    required: 'This field is required',
+    email: 'Enter a valid email address',
+    minLength: (n) => `At least ${n} characters`,
+    sending: 'Sending',
+    send: 'Send message'
+  }
+};
+const t = I18N[document.documentElement.lang === 'en' ? 'en' : 'ru'];
+
 // ========== Настройки ==========
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const desktopMedia = window.matchMedia('(min-width: 769px)');
@@ -6,6 +36,7 @@ const header          = document.getElementById('header');
 const menuBtn         = document.getElementById('menu-btn');
 const navbar          = document.getElementById('navbar');
 const navLinks        = document.querySelectorAll('.nav-link');
+const sectionLinks    = document.querySelectorAll('.nav-link[data-section]');
 const sections        = document.querySelectorAll('section[id]');
 const scrollTopBtn    = document.getElementById('scroll-top');
 const progressCircle  = document.querySelector('.scroll-progress circle');
@@ -20,14 +51,34 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initPortfolioFilter();
   initContactForm();
+  initLanguageSwitch();
 });
+
+// ========== Переключатель языка: остаёмся на той же странице и в том же разделе ==========
+function currentSectionId() {
+  let id = '';
+  sections.forEach(section => {
+    if (section.getBoundingClientRect().top <= 150) id = section.id;
+  });
+  return id === 'home' ? '' : id;
+}
+
+function initLanguageSwitch() {
+  document.querySelectorAll('[data-lang-link]').forEach(link => {
+    const page = link.getAttribute('href'); // ссылка на такую же страницу на другом языке
+    link.addEventListener('click', () => {
+      const id = currentSectionId();
+      link.setAttribute('href', id ? `${page}#${id}` : page);
+    });
+  });
+}
 
 // ========== Мобильное меню ==========
 function setMenu(open) {
   navbar.classList.toggle('active', open);
   menuBtn.classList.toggle('active', open);
   menuBtn.setAttribute('aria-expanded', String(open));
-  menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  menuBtn.setAttribute('aria-label', open ? t.closeMenu : t.openMenu);
   document.body.style.overflow = open ? 'hidden' : '';
 }
 
@@ -89,7 +140,7 @@ function updateActiveLink(scrollY) {
       currentId = section.id;
     }
   });
-  navLinks.forEach(link => {
+  sectionLinks.forEach(link => {
     const isActive = link.dataset.section === currentId;
     link.classList.toggle('active', isActive);
     if (isActive) link.setAttribute('aria-current', 'true');
@@ -140,7 +191,7 @@ function initTyping() {
   if (!el) return;
 
   const cursor = document.querySelector('.cursor');
-  const text = 'frontend-разработчик';
+  const text = t.role;
 
   // При «уменьшении движения» показываем готовый текст без анимации и курсора
   if (reduceMotion) {
@@ -236,8 +287,8 @@ function animateCount(el) {
 // Числа считаются по карточкам на странице: после добавления проекта их не нужно менять вручную
 function updateTotals(counters) {
   const totals = {
-    all: document.querySelectorAll('.portfolio-item, .landing-card').length,
-    react: document.querySelectorAll('.portfolio-item[data-category="react"]').length
+    all: document.querySelectorAll('.featured-project, .portfolio-item, .landing-card').length,
+    react: document.querySelectorAll('.featured-project[data-category="react"], .portfolio-item[data-category="react"]').length
   };
 
   counters.forEach(counter => {
@@ -266,13 +317,15 @@ function initCounters() {
 }
 
 // ========== Фильтр портфолио и кнопка «Показать ещё» ==========
-const VISIBLE_PROJECTS = 3; // сколько карточек видно сразу во вкладке «Все»
+const VISIBLE_PROJECTS = 2; // карточек в сетке сразу во вкладке «Все»; главный проект показан отдельно над ней
 
 function initPortfolioFilter() {
   const buttons = document.querySelectorAll('.filter-btn');
   const cards = document.querySelectorAll('.portfolio-item');
   const catalog = document.querySelector('.landing-catalog');
   const moreBtn = document.getElementById('portfolio-more');
+  const featured = document.querySelector('.featured-project');
+  if (!catalog || !moreBtn || !featured) return; // на странице кейса фильтра нет
   const hiddenCount = Math.max(cards.length - VISIBLE_PROJECTS, 0);
 
   let filter = 'all';
@@ -285,11 +338,12 @@ function initPortfolioFilter() {
       card.classList.toggle('hidden', !match || collapsed);
     });
 
-    // Фильтр управляет и блоком «Каталог лендингов»
+    // Фильтр управляет и главным проектом, и блоком «Каталог лендингов»
+    featured.classList.toggle('hidden', filter !== 'all' && featured.dataset.category !== filter);
     catalog.classList.toggle('hidden', filter !== 'all' && catalog.dataset.category !== filter);
 
     moreBtn.hidden = filter !== 'all' || hiddenCount === 0;
-    moreBtn.textContent = expanded ? 'Свернуть' : `Показать ещё (${hiddenCount})`;
+    moreBtn.textContent = expanded ? t.less : t.more(hiddenCount);
     moreBtn.setAttribute('aria-expanded', String(expanded));
   };
 
@@ -303,12 +357,12 @@ function initPortfolioFilter() {
 
     // Имена выдаются только на время перехода: постоянное имя у шапки отключило бы её размытие.
     // Шапка и кнопка «наверх» в списке, чтобы карточки не пролетали поверх них
-    const moving = [...cards, catalog, moreBtn, header, scrollTopBtn];
+    const moving = [featured, ...cards, catalog, moreBtn, header, scrollTopBtn];
     moving.forEach((el, index) => { el.style.viewTransitionName = `move-${index}`; });
     running += 1;
 
     const transition = document.startViewTransition(() => {
-      [...cards, catalog].forEach(el => el.classList.add('aos-animate'));
+      [featured, ...cards, catalog].forEach(el => el.classList.add('aos-animate'));
       change();
     });
 
@@ -359,11 +413,11 @@ function validateField(input) {
   let message = '';
 
   if (input.required && !value) {
-    message = 'Это поле обязательно';
+    message = t.required;
   } else if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-    message = 'Введите корректный email';
+    message = t.email;
   } else if (input.minLength > 0 && value.length < input.minLength) {
-    message = `Минимум ${input.minLength} ${pluralize(input.minLength, 'символ', 'символа', 'символов')}`;
+    message = t.minLength(input.minLength);
   }
 
   input.classList.toggle('error', Boolean(message));
@@ -391,7 +445,7 @@ function initContactForm() {
   const setLoading = (isLoading) => {
     submitBtn.disabled = isLoading;
     submitBtn.classList.toggle('loading', isLoading);
-    submitBtn.querySelector('.btn-text').textContent = isLoading ? 'Отправка' : 'Отправить сообщение';
+    submitBtn.querySelector('.btn-text').textContent = isLoading ? t.sending : t.send;
     submitBtn.querySelector('.btn-icon').className = isLoading
       ? 'fas fa-spinner fa-spin btn-icon'
       : 'fas fa-paper-plane btn-icon';

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Кейс редактора субтитров SRT и VTT: задача, работа с большими файлами, тесты Playwright и доступность по WCAG 2.2.">
+  <meta name="author" content="Николай Перевезенцев">
+  <meta name="theme-color" content="#020617">
+  <link rel="canonical" href="https://jester0996.github.io/portf2/cases/subtitle-studio.html">
+  <link rel="alternate" hreflang="ru" href="https://jester0996.github.io/portf2/cases/subtitle-studio.html">
+  <link rel="alternate" hreflang="en" href="https://jester0996.github.io/portf2/en/cases/subtitle-studio.html">
+  <link rel="alternate" hreflang="x-default" href="https://jester0996.github.io/portf2/en/cases/subtitle-studio.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://jester0996.github.io/portf2/cases/subtitle-studio.html">
+  <meta property="og:title" content="Subtitle Studio — кейс-стади | Николай Перевезенцев">
+  <meta property="og:description" content="Кейс редактора субтитров SRT и VTT: задача, работа с большими файлами, тесты Playwright и доступность по WCAG 2.2.">
+  <meta property="og:image" content="https://jester0996.github.io/portf2/img/og-ru.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Subtitle Studio — кейс-стади | Николай Перевезенцев</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header" id="header">
+    <div class="header-container">
+      <a href="../index.html" class="logo" aria-label="NP — Николай Перевезенцев, на главную">
+        <span class="logo-bracket" aria-hidden="true">&lt;</span>
+        <span class="logo-text" aria-hidden="true">NP</span>
+        <span class="logo-bracket" aria-hidden="true">/&gt;</span>
+      </a>
+
+      <nav class="navbar" id="navbar" aria-label="Главное меню">
+        <a href="../index.html#home" class="nav-link">Главная</a>
+        <a href="../index.html#about" class="nav-link">Обо мне</a>
+        <a href="../index.html#skills" class="nav-link">Навыки</a>
+        <a href="../index.html#timeline" class="nav-link">Путь</a>
+        <a href="../index.html#portfolio" class="nav-link active">Портфолио</a>
+        <a href="../index.html#contact" class="nav-link">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="Язык сайта">
+          <a class="lang-switch__link" href="subtitle-studio.html" lang="ru" hreflang="ru" aria-current="true" data-lang-link>RU<span class="sr-only"> — русская версия</span></a>
+          <a class="lang-switch__link" href="../en/cases/subtitle-studio.html" lang="en" hreflang="en" data-lang-link>EN<span class="sr-only"> — English version</span></a>
+        </nav>
+        <button class="menu-toggle" id="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navbar">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <div class="container">
+      <a class="case-back" href="../index.html#portfolio"><i class="fas fa-arrow-left" aria-hidden="true"></i> Все проекты</a>
+
+      <p class="featured-project__badge">Главный кейс</p>
+      <h1>Subtitle Studio — редактор субтитров</h1>
+      <p class="case-lead">Браузерный редактор SRT и VTT для исправления автоматических субтитров. Показывает, где текст трудно прочитать, работает с большими файлами и ничего не отправляет на сервер.</p>
+
+      <dl class="case-meta">
+        <div><dt>Статус</dt><dd>Рабочий прототип</dd></div>
+        <div><dt>Моя часть</dt><dd>Прототип интерфейса: разметка и стили</dd></div>
+        <div><dt>Разработка</dt><dd>Вместе с AI-ассистентом Claude</dd></div>
+        <div><dt>Тесты</dt><dd>823 модульных, 71 сквозной</dd></div>
+      </dl>
+      <div class="portfolio-tags" style="justify-content:flex-start"><span>React</span><span>TypeScript</span><span>Redux Toolkit</span><span>TanStack Virtual</span><span>IndexedDB</span><span>Vite</span><span>Playwright</span></div>
+      <div class="case-actions">
+        <a class="btn btn-primary" href="https://subtitle-studio-chi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Открыть демо (в новой вкладке)"><span>Открыть демо</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+        <a class="btn btn-outline" href="../index.html#contact"><span>Связаться</span><i class="fas fa-paper-plane" aria-hidden="true"></i></a>
+      </div>
+
+      <figure>
+        <img src="../img/cases/subtitle-studio/editor-desktop.png" width="1440" height="900" alt="Редактор: список реплик со значками замечаний и видео с субтитрами поверх кадра">
+        <figcaption>Тестовый файл с намеренными ошибками: у проблемных реплик — значок с числом замечаний.</figcaption>
+      </figure>
+
+      <nav class="case-toc" aria-label="Содержание кейса"><ul><li><a href="#problem">Задача</a></li><li><a href="#audience">Для кого</a></li><li><a href="#role">Моя роль</a></li><li><a href="#process">Процесс</a></li><li><a href="#large-files">Большие файлы</a></li><li><a href="#decisions">Решения</a></li><li><a href="#testing">Тесты</a></li><li><a href="#accessibility">Доступность</a></li><li><a href="#result">Результат</a></li></ul></nav>
+
+      <section id="problem" aria-labelledby="h-problem">
+        <h2 id="h-problem">Какую проблему решает редактор</h2>
+        <p>Автоматические субтитры приходится править. Слишком быстрый, наложенный или длинный текст зритель не успевает прочитать, а для многих глухих и слабослышащих людей субтитры — основной способ понять речь в видео.</p>
+        <p>Редактор сам находит такие места: наложение реплик, слишком короткую или долгую реплику, высокую скорость чтения, длинные строки, лишние строки и слишком маленькую паузу. Пороги по умолчанию взяты из русского руководства Netflix по субтитрам, их можно изменить.</p>
+      </section>
+
+      <section id="audience" aria-labelledby="h-audience">
+        <h2 id="h-audience">Для кого он</h2>
+        <p>Для авторов видео и субтитров, которые доводят автоматические субтитры до читаемого вида. Пользу получают зрители, в первую очередь глухие и слабослышащие.</p>
+        <p>Это пока гипотеза: интервью с пользователями не проводились, для них подготовлены только материалы.</p>
+      </section>
+
+      <section id="role" aria-labelledby="h-role">
+        <h2 id="h-role">Моя роль и участие AI</h2>
+        <p><strong>Моя часть:</strong> прототип интерфейса — разметка и стили.</p>
+        <p><strong>Вместе с AI-ассистентом Claude:</strong> прототип разделён на модули, написаны логика, тесты, замеры и черновики документации, исправлены ошибки доступности. Код писал ассистент, результаты проверялись тестами, линтером, сборкой и в браузере.</p>
+      </section>
+
+      <section id="process" aria-labelledby="h-process">
+        <h2 id="h-process">Как шла разработка</h2>
+        <ol>
+          <li><strong>Ядро.</strong> Модель реплики, разбор SRT и WebVTT, проверки читаемости — на чистом TypeScript, отдельно от интерфейса.</li>
+          <li><strong>Интерфейс.</strong> Прототип из одного компонента на 800+ строк разделён на модули, проверки подключены к списку реплик.</li>
+          <li><strong>Функции редактора.</strong> Видео, отмена и повтор, настраиваемые горячие клавиши, автосохранение.</li>
+          <li><strong>Большие файлы.</strong> Замер «до», виртуализация списка, повторный замер «после».</li>
+          <li><strong>Проверка.</strong> Сквозные тесты Playwright, сканирование axe, исправление найденных ошибок.</li>
+        </ol>
+      </section>
+
+      <section id="large-files" aria-labelledby="h-large">
+        <h2 id="h-large">Как обрабатываются большие файлы</h2>
+        <p>Сначала список рисовал все реплики: на 10 000 это 190 660 элементов DOM, около 3 секунд на открытие и треть секунды на ввод одной буквы.</p>
+        <ul>
+          <li><strong>Чтение файла.</strong> Определяется кодировка (UTF-8, UTF-16, Windows-1251). Повреждённый файл открывается: редактор читает что может и показывает проблемы с номерами строк.</li>
+          <li><strong>Виртуализация.</strong> В DOM около 15 строк при любом размере файла. Скринридер получает позицию строки через <code>aria-posinset</code> и <code>aria-setsize</code>, стрелки, Home и End работают по всему списку.</li>
+          <li><strong>Быстрый подсчёт знаков.</strong> Медленный <code>Intl.Segmenter</code> вызывается только там, где он нужен. Проверка 50 000 реплик ускорилась примерно с 1,1 с до 65 мс.</li>
+          <li><strong>Экономная история.</strong> Снимки хранят ссылки на реплики, а не копии; глубина истории зависит от размера файла.</li>
+          <li><strong>Что отклонено.</strong> Проверки в Web Worker реализовали и измерили: при большом числе замечаний они замедляли ввод, поэтому код удалён.</li>
+        </ul>
+        <div class="case-table" role="region" aria-label="Замеры до и после оптимизации" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Показатель</th><th scope="col">2 000 реплик</th><th scope="col">10 000 реплик</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Элементов DOM</th><td><span>было: 38 660</span><span>стало: 1 322</span></td><td><span>было: 190 660</span><span>стало: 1 338</span></td></tr>
+              <tr><th scope="row">Открытие файла</th><td><span>было: 641–696 мс</span><span>стало: 172–244 мс</span></td><td><span>было: 2 651–3 154 мс</span><span>стало: 239–274 мс</span></td></tr>
+              <tr><th scope="row">Задержка ввода, медиана</th><td><span>было: 83 мс</span><span>стало: 33 мс</span></td><td><span>было: 299–379 мс</span><span>стало: 34–40 мс</span></td></tr>
+              <tr><th scope="row">Память JS</th><td><span>было: 18,3 МБ</span><span>стало: 5,2 МБ</span></td><td><span>было: 78,3 МБ</span><span>стало: 8,7 МБ</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="case-note">Из журнала замеров проекта: Chromium 158, виртуальная машина с 2 vCPU, 3 запуска, синтетический файл с замечанием у каждой реплики. 33 мс — нижняя граница метода (два кадра). На другом компьютере цифры будут другими.</p>
+      </section>
+
+      <section id="decisions" aria-labelledby="h-decisions">
+        <h2 id="h-decisions">Технические решения</h2>
+        <div class="case-table" role="region" aria-label="Инструменты и что ими сделано" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Инструмент</th><th scope="col">Что сделано</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">TypeScript</th><td>Ядро без React и DOM: разбор и запись SRT и WebVTT, проверки читаемости, время в целых миллисекундах. Границу ядра проверяют линтер и настройки TypeScript.</td></tr>
+              <tr><th scope="row">React</th><td>Список реплик, редактирование текста и времени, видео с субтитрами поверх кадра, панель замечаний.</td></tr>
+              <tr><th scope="row">Redux Toolkit</th><td>Отмена и повтор правок. Набор текста без пауз объединяется в один шаг.</td></tr>
+              <tr><th scope="row">TanStack Virtual</th><td>Виртуальный список: в DOM только видимые строки.</td></tr>
+              <tr><th scope="row">IndexedDB (idb)</th><td>Автосохранение проекта и настроек. Прочитанные данные проверяются, повреждённая запись отбрасывается.</td></tr>
+              <tr><th scope="row">Vitest + fast-check</th><td>823 модульных теста, включая проверки на случайных данных. Покрытие ядра 100%.</td></tr>
+              <tr><th scope="row">Playwright + axe-core</th><td>71 сквозной тест собранного приложения и автоматическая проверка доступности.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="testing" aria-labelledby="h-testing">
+        <h2 id="h-testing">Как применялся Playwright</h2>
+        <p>Тесты запускают собранное приложение в Chromium, а не сервер разработки, и по возможности находят элементы так же, как пользователь: по роли и доступному имени.</p>
+        <div class="case-table" role="region" aria-label="Что проверяют сквозные тесты" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Сценарии</th><th scope="col">Тестов</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Редактирование, отмена и повтор</th><td>13</td></tr>
+              <tr><th scope="row">Горячие клавиши</th><td>9</td></tr>
+              <tr><th scope="row">Видео</th><td>12</td></tr>
+              <tr><th scope="row">Большие файлы: 2 000 и 10 000 реплик, генерируются в тесте</th><td>9</td></tr>
+              <tr><th scope="row">Автосохранение и восстановление, включая повреждённую запись</th><td>12</td></tr>
+              <tr><th scope="row">Доступность: 11 проверок axe и 3 на ширине 320 px</th><td>14</td></tr>
+              <tr><th scope="row">Дымовые проверки</th><td>2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Что помогли найти браузерные проверки</h3>
+        <ul>
+          <li>В Chromium стек отмены общий для страницы: <code>Ctrl+Z</code> в нетронутом поле откатывал правку в другом поле. Теперь редактор различает, был ли в поле собственный ввод; поведение закреплено тестами.</li>
+          <li>Строка списка с фокусом могла оказаться ниже видимой области. Исправлено расчётом прокрутки.</li>
+        </ul>
+      </section>
+
+      <section id="accessibility" aria-labelledby="h-a11y">
+        <h2 id="h-a11y">Доступность: WCAG 2.2</h2>
+        <div class="case-table" role="region" aria-label="Учтённые критерии WCAG 2.2" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Критерий</th><th scope="col">Что сделано</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2.1.4 Character Key Shortcuts (A)</th><td>Любое сочетание клавиш можно изменить или выключить, а все сразу — одним флажком.</td></tr>
+              <tr><th scope="row">2.5.3 Label in Name (A)</th><td>axe нашёл расхождения на логотипе, зоне перетаскивания и кнопке записи сочетания. Исправлено в разметке.</td></tr>
+              <tr><th scope="row">1.4.1 Use of Color (A)</th><td>Замечание обозначено не только цветом: есть значок с числом и текст для скринридера.</td></tr>
+              <tr><th scope="row">1.4.3 Contrast (Minimum) (AA)</th><td>В исходном прототипе у 54–78 элементов контраст был ниже 4,5:1. Цвета затемнены.</td></tr>
+              <tr><th scope="row">1.4.10 Reflow (AA)</th><td>Нет горизонтальной прокрутки при 320 px. Тест помог убрать переполнение шапки (342 px).</td></tr>
+              <tr><th scope="row">2.4.11 Focus Not Obscured (Minimum) (AA, новый в 2.2)</th><td>Строка списка с фокусом не уходит под липкую шапку и за край экрана.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>axe-core проверяет правила WCAG 2.0–2.2 уровней A и AA в 11 состояниях интерфейса, нарушений нет. Отключено одно правило, <code>video-caption</code>, в двух состояниях с видео: субтитры здесь — редактируемый материал, приложение само рисует их поверх кадра.</p>
+        <p>Это не заявление о полном соответствии <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a>. Известный пробел — контраст границ полей ввода около 1,2:1 (критерий 1.4.11). Вручную со скринридерами, при увеличении 200% и в режиме высокой контрастности проверка не проводилась.</p>
+        <figure>
+          <img src="../img/cases/subtitle-studio/hotkeys-dialog.png" width="1440" height="900" loading="lazy" alt="Окно «Горячие клавиши»: у каждой команды кнопки «Изменить» и «Выключить»">
+          <figcaption>Настройка сочетаний клавиш.</figcaption>
+        </figure>
+      </section>
+
+      <section id="result" aria-labelledby="h-result">
+        <h2 id="h-result">Результат</h2>
+        <p>Рабочий прототип: открывает, проверяет, редактирует и экспортирует SRT и VTT, восстанавливает работу после перезагрузки. На файлах до 10 000 реплик медианная задержка ввода в замерах — 33–40 мс.</p>
+        <h3>Что ещё не сделано</h3>
+        <ul>
+          <li>Интервью и тест сценария с людьми.</li>
+          <li>Проверка со скринридерами, в Firefox и Safari.</li>
+          <li>На 50 000 реплик ввод заметно медленнее: около 0,1 с.</li>
+          <li>Интерфейс пока только на русском.</li>
+          <li>Конфигурация CI для GitHub Actions написана, но проверки пока запускались только локально.</li>
+        </ul>
+        <figure class="case-figure--phone">
+          <img src="../img/cases/subtitle-studio/editor-mobile.png" width="780" height="1688" loading="lazy" alt="Редактор на экране телефона">
+          <figcaption>Вид на телефоне.</figcaption>
+        </figure>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://subtitle-studio-chi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Открыть демо (в новой вкладке)"><span>Открыть демо</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          <a class="btn btn-outline" href="../index.html#portfolio"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>Все проекты</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0">
+        <p>© 2026 Николай Перевезенцев</p>
+        <p><a href="https://t.me/jes0809" target="_blank" rel="noopener">Telegram: @jes0809</a></p>
+        <p><a href="mailto:nnaarraa@mail.ru">nnaarraa@mail.ru</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top" type="button" aria-label="Наверх">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    <svg class="scroll-progress" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2"></circle>
+    </svg>
+  </button>
+  <script src="../js/main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

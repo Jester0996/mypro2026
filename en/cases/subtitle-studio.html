@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study of an SRT and VTT subtitle editor: the problem, large files, Playwright tests and WCAG 2.2 accessibility.">
+  <meta name="author" content="Nikolay Perevezentsev">
+  <meta name="theme-color" content="#020617">
+  <link rel="canonical" href="https://jester0996.github.io/portf2/en/cases/subtitle-studio.html">
+  <link rel="alternate" hreflang="ru" href="https://jester0996.github.io/portf2/cases/subtitle-studio.html">
+  <link rel="alternate" hreflang="en" href="https://jester0996.github.io/portf2/en/cases/subtitle-studio.html">
+  <link rel="alternate" hreflang="x-default" href="https://jester0996.github.io/portf2/en/cases/subtitle-studio.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://jester0996.github.io/portf2/en/cases/subtitle-studio.html">
+  <meta property="og:title" content="Subtitle Studio — case study | Nikolay Perevezentsev">
+  <meta property="og:description" content="Case study of an SRT and VTT subtitle editor: the problem, large files, Playwright tests and WCAG 2.2 accessibility.">
+  <meta property="og:image" content="https://jester0996.github.io/portf2/img/og-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Subtitle Studio — case study | Nikolay Perevezentsev</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header" id="header">
+    <div class="header-container">
+      <a href="../index.html" class="logo" aria-label="NP — Nikolay Perevezentsev, home page">
+        <span class="logo-bracket" aria-hidden="true">&lt;</span>
+        <span class="logo-text" aria-hidden="true">NP</span>
+        <span class="logo-bracket" aria-hidden="true">/&gt;</span>
+      </a>
+
+      <nav class="navbar" id="navbar" aria-label="Main menu">
+        <a href="../index.html#home" class="nav-link">Home</a>
+        <a href="../index.html#about" class="nav-link">About</a>
+        <a href="../index.html#skills" class="nav-link">Skills</a>
+        <a href="../index.html#timeline" class="nav-link">Journey</a>
+        <a href="../index.html#portfolio" class="nav-link active">Portfolio</a>
+        <a href="../index.html#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="Site language">
+          <a class="lang-switch__link" href="../../cases/subtitle-studio.html" lang="ru" hreflang="ru" data-lang-link>RU<span class="sr-only"> — русская версия</span></a>
+          <a class="lang-switch__link" href="subtitle-studio.html" lang="en" hreflang="en" aria-current="true" data-lang-link>EN<span class="sr-only"> — English version</span></a>
+        </nav>
+        <button class="menu-toggle" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navbar">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <div class="container">
+      <a class="case-back" href="../index.html#portfolio"><i class="fas fa-arrow-left" aria-hidden="true"></i> All projects</a>
+
+      <p class="featured-project__badge">Main case study</p>
+      <h1>Subtitle Studio — a subtitle editor</h1>
+      <p class="case-lead">A browser editor for SRT and VTT files, made for fixing auto-generated subtitles. It shows where text is hard to read, handles large files and sends nothing to a server.</p>
+
+      <dl class="case-meta">
+        <div><dt>Status</dt><dd>Working prototype</dd></div>
+        <div><dt>My part</dt><dd>UI prototype: markup and styles</dd></div>
+        <div><dt>Development</dt><dd>Together with the Claude AI assistant</dd></div>
+        <div><dt>Tests</dt><dd>823 unit, 71 end-to-end</dd></div>
+      </dl>
+      <div class="portfolio-tags" style="justify-content:flex-start"><span>React</span><span>TypeScript</span><span>Redux Toolkit</span><span>TanStack Virtual</span><span>IndexedDB</span><span>Vite</span><span>Playwright</span></div>
+      <div class="case-actions">
+        <a class="btn btn-primary" href="https://subtitle-studio-chi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open demo (in a new tab)"><span>Open demo</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+        <a class="btn btn-outline" href="../index.html#contact"><span>Contact me</span><i class="fas fa-paper-plane" aria-hidden="true"></i></a>
+      </div>
+
+      <figure>
+        <img src="../../img/cases/subtitle-studio/editor-desktop.png" width="1440" height="900" alt="Editor: a cue list with issue badges and a video with subtitles on top">
+        <figcaption>A test file with deliberate mistakes: each problem cue has a badge with the number of issues. The editor interface is currently in Russian.</figcaption>
+      </figure>
+
+      <nav class="case-toc" aria-label="Case study contents"><ul><li><a href="#problem">Problem</a></li><li><a href="#audience">Audience</a></li><li><a href="#role">My role</a></li><li><a href="#process">Process</a></li><li><a href="#large-files">Large files</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#testing">Testing</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#result">Result</a></li></ul></nav>
+
+      <section id="problem" aria-labelledby="h-problem">
+        <h2 id="h-problem">The problem</h2>
+        <p>Auto-generated subtitles need fixing. Viewers cannot keep up with text that is too fast, overlapping or too long, and for many deaf and hard-of-hearing people subtitles are the main way to follow speech in a video.</p>
+        <p>The editor finds these places: overlapping cues, cues that are too short or too long, high reading speed, long lines, too many lines and gaps that are too small. Default limits come from the Netflix Russian Timed Text Style Guide and can be changed.</p>
+      </section>
+
+      <section id="audience" aria-labelledby="h-audience">
+        <h2 id="h-audience">Who it is for</h2>
+        <p>For video creators and subtitle authors who turn auto-generated subtitles into readable ones. Viewers benefit, first of all deaf and hard-of-hearing viewers.</p>
+        <p>This is still a hypothesis: no user interviews have been held yet, only the materials for them are ready.</p>
+      </section>
+
+      <section id="role" aria-labelledby="h-role">
+        <h2 id="h-role">My role and the use of AI</h2>
+        <p><strong>My part:</strong> the interface prototype, markup and styles.</p>
+        <p><strong>With the Claude AI assistant:</strong> the prototype was split into modules, and the logic, tests, measurements and draft documentation were created and accessibility bugs fixed. The assistant wrote the code; results were checked with tests, the linter, the build and in the browser.</p>
+      </section>
+
+      <section id="process" aria-labelledby="h-process">
+        <h2 id="h-process">Development process</h2>
+        <ol>
+          <li><strong>Core.</strong> The cue model, SRT and WebVTT parsing and readability checks in plain TypeScript, separate from the UI.</li>
+          <li><strong>Interface.</strong> A prototype made of one component of 800+ lines was split into modules, and the checks were connected to the cue list.</li>
+          <li><strong>Editor features.</strong> Video, undo and redo, configurable shortcuts, autosave.</li>
+          <li><strong>Large files.</strong> A “before” measurement, list virtualisation, then the same measurement “after”.</li>
+          <li><strong>Verification.</strong> Playwright end-to-end tests, axe scans, fixing the bugs they revealed.</li>
+        </ol>
+      </section>
+
+      <section id="large-files" aria-labelledby="h-large">
+        <h2 id="h-large">How large files are handled</h2>
+        <p>At first the list rendered every cue: with 10,000 that meant 190,660 DOM elements, about 3 seconds to open a file and a third of a second to type one letter.</p>
+        <ul>
+          <li><strong>Reading the file.</strong> The encoding is detected (UTF-8, UTF-16, Windows-1251). A damaged file still opens: the editor reads what it can and lists problems with line numbers.</li>
+          <li><strong>Virtualisation.</strong> About 15 rows are in the DOM whatever the file size. Screen readers get the row position from <code>aria-posinset</code> and <code>aria-setsize</code>; arrows, Home and End work across the whole list.</li>
+          <li><strong>Faster character counting.</strong> The slow <code>Intl.Segmenter</code> is used only where it is needed. Checking 50,000 cues went from about 1.1 s to 65 ms.</li>
+          <li><strong>Lean history.</strong> Snapshots store references to cues, not copies, and history depth depends on file size.</li>
+          <li><strong>What was rejected.</strong> Checks in a Web Worker were built and measured: with many issues they made typing slower, so the code was removed.</li>
+        </ul>
+        <div class="case-table" role="region" aria-label="Measurements before and after optimisation" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Metric</th><th scope="col">2,000 cues</th><th scope="col">10,000 cues</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">DOM elements</th><td><span>before: 38,660</span><span>after: 1,322</span></td><td><span>before: 190,660</span><span>after: 1,338</span></td></tr>
+              <tr><th scope="row">File load</th><td><span>before: 641–696 ms</span><span>after: 172–244 ms</span></td><td><span>before: 2,651–3,154 ms</span><span>after: 239–274 ms</span></td></tr>
+              <tr><th scope="row">Typing delay, median</th><td><span>before: 83 ms</span><span>after: 33 ms</span></td><td><span>before: 299–379 ms</span><span>after: 34–40 ms</span></td></tr>
+              <tr><th scope="row">JS heap</th><td><span>before: 18.3 MB</span><span>after: 5.2 MB</span></td><td><span>before: 78.3 MB</span><span>after: 8.7 MB</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="case-note">From the project’s benchmark log: Chromium 158, a 2 vCPU virtual machine, 3 runs, a synthetic file with an issue on every cue. 33 ms is the lowest value the method can measure (two frames). Numbers will differ on other hardware.</p>
+      </section>
+
+      <section id="decisions" aria-labelledby="h-decisions">
+        <h2 id="h-decisions">Technical decisions</h2>
+        <div class="case-table" role="region" aria-label="Tools and what was built with them" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Tool</th><th scope="col">What was built</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">TypeScript</th><td>A core with no React or DOM: reading and writing SRT and WebVTT, readability checks, time in whole milliseconds. The linter and TypeScript settings enforce this boundary.</td></tr>
+              <tr><th scope="row">React</th><td>The cue list, text and timing editing, video with subtitles on top, and the issues panel.</td></tr>
+              <tr><th scope="row">Redux Toolkit</th><td>Undo and redo. Continuous typing is merged into one step.</td></tr>
+              <tr><th scope="row">TanStack Virtual</th><td>A virtual list: only visible rows are in the DOM.</td></tr>
+              <tr><th scope="row">IndexedDB (idb)</th><td>Autosave of the project and settings. Stored data is validated on load; a damaged record is discarded.</td></tr>
+              <tr><th scope="row">Vitest + fast-check</th><td>823 unit tests, including property-based tests on random data. 100% coverage of the core.</td></tr>
+              <tr><th scope="row">Playwright + axe-core</th><td>71 end-to-end tests of the built app and automated accessibility checks.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="testing" aria-labelledby="h-testing">
+        <h2 id="h-testing">How Playwright was used</h2>
+        <p>The tests run the built app in Chromium, not the dev server, and where possible find elements the way a user does: by role and accessible name.</p>
+        <div class="case-table" role="region" aria-label="What the end-to-end tests cover" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Scenarios</th><th scope="col">Tests</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Editing, undo and redo</th><td>13</td></tr>
+              <tr><th scope="row">Keyboard shortcuts</th><td>9</td></tr>
+              <tr><th scope="row">Video</th><td>12</td></tr>
+              <tr><th scope="row">Large files: 2,000 and 10,000 cues, generated inside the test</th><td>9</td></tr>
+              <tr><th scope="row">Autosave and restore, including a damaged record</th><td>12</td></tr>
+              <tr><th scope="row">Accessibility: 11 axe scans and 3 checks at 320 px width</th><td>14</td></tr>
+              <tr><th scope="row">Smoke tests</th><td>2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>What browser testing revealed</h3>
+        <ul>
+          <li>Chromium has one undo stack per page: <code>Ctrl+Z</code> in an untouched field reverted an edit in another field. The editor now tracks whether the field has its own input, and tests lock this behaviour in.</li>
+          <li>The focused row could end up below the visible area. Fixed by calculating the scroll position.</li>
+        </ul>
+      </section>
+
+      <section id="accessibility" aria-labelledby="h-a11y">
+        <h2 id="h-a11y">Accessibility: WCAG 2.2</h2>
+        <div class="case-table" role="region" aria-label="WCAG 2.2 criteria addressed" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Criterion</th><th scope="col">What was done</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2.1.4 Character Key Shortcuts (A)</th><td>Every shortcut can be changed or turned off, and one checkbox turns them all off.</td></tr>
+              <tr><th scope="row">2.5.3 Label in Name (A)</th><td>axe found mismatches on the logo, the drop zone and the shortcut recording button. Fixed in the markup.</td></tr>
+              <tr><th scope="row">1.4.1 Use of Color (A)</th><td>Issues are not shown by colour alone: there is an icon with a count and text for screen readers.</td></tr>
+              <tr><th scope="row">1.4.3 Contrast (Minimum) (AA)</th><td>In the first prototype 54–78 elements were below 4.5:1. The colours were darkened.</td></tr>
+              <tr><th scope="row">1.4.10 Reflow (AA)</th><td>No horizontal scrolling at 320 px. This check led to fixing a header that overflowed to 342 px.</td></tr>
+              <tr><th scope="row">2.4.11 Focus Not Obscured (Minimum) (AA, new in 2.2)</th><td>The focused row does not slide under the sticky header or off screen.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>axe-core checks WCAG 2.0–2.2 level A and AA rules in 11 interface states with no violations. One rule, <code>video-caption</code>, is disabled in the two video states: the subtitles are the material being edited, and the app draws them over the video itself.</p>
+        <p>This is not a claim of full <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> conformance. A known gap: input borders have a contrast of about 1.2:1 (criterion 1.4.11). There has been no manual testing with screen readers, at 200% zoom or in high contrast mode.</p>
+        <figure>
+          <img src="../../img/cases/subtitle-studio/hotkeys-dialog.png" width="1440" height="900" loading="lazy" alt="Keyboard shortcuts dialog: every command has Change and Turn off buttons">
+          <figcaption>Shortcut settings.</figcaption>
+        </figure>
+      </section>
+
+      <section id="result" aria-labelledby="h-result">
+        <h2 id="h-result">Result</h2>
+        <p>A working prototype: it opens, checks, edits and exports SRT and VTT and restores your work after a reload. With files up to 10,000 cues the median typing delay measured was 33–40 ms.</p>
+        <h3>What is still missing</h3>
+        <ul>
+          <li>User interviews and a scenario test with people.</li>
+          <li>Testing with screen readers, in Firefox and Safari.</li>
+          <li>With 50,000 cues typing is noticeably slower: about 0.1 s.</li>
+          <li>The interface is only in Russian so far.</li>
+          <li>A GitHub Actions CI setup is written, but the checks have only been run locally so far.</li>
+        </ul>
+        <figure class="case-figure--phone">
+          <img src="../../img/cases/subtitle-studio/editor-mobile.png" width="780" height="1688" loading="lazy" alt="The editor on a phone screen">
+          <figcaption>Phone view.</figcaption>
+        </figure>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://subtitle-studio-chi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open demo (in a new tab)"><span>Open demo</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          <a class="btn btn-outline" href="../index.html#portfolio"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>All projects</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0">
+        <p>© 2026 Nikolay Perevezentsev</p>
+        <p><a href="https://t.me/jes0809" target="_blank" rel="noopener">Telegram: @jes0809</a></p>
+        <p><a href="mailto:nnaarraa@mail.ru">nnaarraa@mail.ru</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top" type="button" aria-label="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    <svg class="scroll-progress" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2"></circle>
+    </svg>
+  </button>
+  <script src="../../js/main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

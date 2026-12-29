@@ -7,6 +7,9 @@
   <meta name="author" content="Николай Перевезенцев">
   <meta name="theme-color" content="#020617">
   <link rel="canonical" href="https://jester0996.github.io/portf2/">
+  <link rel="alternate" hreflang="ru" href="https://jester0996.github.io/portf2/">
+  <link rel="alternate" hreflang="en" href="https://jester0996.github.io/portf2/en/">
+  <link rel="alternate" hreflang="x-default" href="https://jester0996.github.io/portf2/en/">
 
   <!-- Превью ссылки в Telegram, hh.ru, LinkedIn, Slack. og:image должен быть абсолютным адресом -->
   <meta property="og:type" content="website">
@@ -15,14 +18,14 @@
   <meta property="og:url" content="https://jester0996.github.io/portf2/">
   <meta property="og:title" content="Николай Перевезенцев — Junior Frontend-разработчик">
   <meta property="og:description" content="React, TypeScript, вёрстка по макетам Figma, доступные UI-компоненты на Radix UI. Ищу стажировку или junior-позицию.">
-  <meta property="og:image" content="https://jester0996.github.io/portf2/img/og-cover.png">
+  <meta property="og:image" content="https://jester0996.github.io/portf2/img/og-ru.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Николай Перевезенцев — Junior Frontend-разработчик. React, TypeScript, доступные интерфейсы">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Николай Перевезенцев — Junior Frontend-разработчик">
   <meta name="twitter:description" content="React, TypeScript, вёрстка по макетам Figma, доступные UI-компоненты на Radix UI. Ищу стажировку или junior-позицию.">
-  <meta name="twitter:image" content="https://jester0996.github.io/portf2/img/og-cover.png">
+  <meta name="twitter:image" content="https://jester0996.github.io/portf2/img/og-ru.png">
   <title>Николай Перевезенцев — Junior Frontend-разработчик (React, TypeScript)</title>
 
   <!-- Класс .js нужен, чтобы прятать блоки под анимацию только при работающем JavaScript -->
@@ -57,11 +60,17 @@
         <a href="#contact"   class="nav-link" data-section="contact">Контакты</a>
       </nav>
 
-      <button class="menu-toggle" id="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navbar">
-        <span class="menu-line"></span>
-        <span class="menu-line"></span>
-        <span class="menu-line"></span>
-      </button>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="Язык сайта">
+          <a class="lang-switch__link" href="index.html" lang="ru" hreflang="ru" aria-current="true" data-lang-link>RU<span class="sr-only"> — русская версия</span></a>
+          <a class="lang-switch__link" href="en/index.html" lang="en" hreflang="en" data-lang-link>EN<span class="sr-only"> — English version</span></a>
+        </nav>
+        <button class="menu-toggle" id="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navbar">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -87,7 +96,7 @@
         </h1>
         <p class="home-desc" data-aos="fade-up" data-aos-delay="200">
           Junior frontend-разработчик из Санкт-Петербурга. Пишу интерфейсы на React и TypeScript, верстаю по макетам из Figma.
-          Среди работ — библиотека доступных компонентов и лендинг для реального заказчика. Сейчас изучаю доступность и дизайн-системы и ищу команду, где можно расти.
+          Среди работ — редактор субтитров Subtitle Studio, библиотека доступных компонентов и лендинг для реального заказчика. Сейчас изучаю доступность и дизайн-системы и ищу команду, где можно расти.
         </p>
         <div class="home-buttons" data-aos="fade-up" data-aos-delay="300">
           <a href="#portfolio" class="btn btn-primary">
@@ -391,7 +400,7 @@
             <span class="timeline-date">Сейчас</span>
             <h3 class="timeline-title">Доступные компоненты</h3>
             <p class="timeline-desc">Клавиатурная навигация, управление фокусом, ARIA, Storybook и проверка axe. Цель — UX-инженер: компоненты, дизайн-системы, удобные интерфейсы. Ищу команду, где можно расти.</p>
-            <p class="timeline-projects"><span>Проекты:</span> UI Kit</p>
+            <p class="timeline-projects"><span>Проекты:</span> UI Kit, Subtitle Studio</p>
             <div class="timeline-tags"><span>Radix UI</span><span>Storybook</span><span>WCAG 2.2</span></div>
           </div>
         </div>
@@ -415,66 +424,52 @@
         <button class="filter-btn" type="button" data-filter="landing" aria-pressed="false">Лендинги</button>
       </div>
 
+      <!-- Главный проект: вынесен из сетки, чтобы занять всю ширину -->
+      <article class="featured-project" data-category="react" data-aos="fade-up" aria-labelledby="featured-title">
+        <div class="featured-project__media">
+          <img src="img/cases/subtitle-studio/editor-desktop.png" alt="Интерфейс Subtitle Studio: список реплик с отметками замечаний и видео с субтитрами поверх кадра" width="1440" height="900" loading="lazy">
+        </div>
+        <div class="featured-project__intro">
+          <p class="featured-project__badge"><i class="fas fa-star" aria-hidden="true"></i> Главный проект</p>
+          <h3 class="featured-project__title" id="featured-title">Subtitle Studio — редактор субтитров</h3>
+          <p class="featured-project__lead">Браузерный редактор SRT и VTT: видео, проверка читаемости, отмена действий, горячие клавиши и автосохранение. Без сервера — файлы остаются на компьютере пользователя.</p>
+          <div class="portfolio-tags"><span>React</span><span>TypeScript</span><span>Redux Toolkit</span><span>TanStack Virtual</span><span>Playwright</span><span>WCAG 2.2</span></div>
+          <div class="featured-project__links">
+            <a href="cases/subtitle-studio.html" class="btn btn-primary"><span>Читать кейс</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="https://subtitle-studio-chi.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="Демо редактора Subtitle Studio (откроется в новой вкладке)"><span>Демо</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <dl class="featured-project__points">
+          <div>
+            <dt>Задача</dt>
+            <dd>Найти в автоматических субтитрах места, которые зритель не успеет прочитать, и быстро их исправить.</dd>
+          </div>
+          <div>
+            <dt>Процесс</dt>
+            <dd>Прототип интерфейса, разбор файлов, замеры на тысячах реплик, виртуализация списка, тесты Playwright и axe. Разметка и стили — мои, код и тесты созданы вместе с AI-ассистентом Claude.</dd>
+          </div>
+          <div>
+            <dt>Результат</dt>
+            <dd>Рабочий прототип. На файле из 10 000 реплик в DOM около 1 340 элементов вместо 190 000, файл открывается за доли секунды вместо трёх секунд.</dd>
+          </div>
+        </dl>
+      </article>
+
       <div class="portfolio-grid" id="portfolio-grid">
 
-        <!-- Порядок важен: первые три карточки видны сразу, остальные открываются кнопкой -->
+        <!-- Порядок важен: первые две карточки видны сразу (вместе с главным проектом это тройка), остальные открывает кнопка -->
         <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="0">
-  <div class="portfolio-image">
-    <img
-      src="img/all/locevo3.png"
-      alt="Главная страница сайта инклюзивного кафе «Лосево»"
-      loading="lazy"
-    >
-
-    <div class="portfolio-overlay">
-      <div class="portfolio-content">
-        <span class="portfolio-category">UX / Авторский проект</span>
-
-        <h3 class="portfolio-title">Лосево — инклюзивное кафе</h3>
-
-        <p class="portfolio-desc">
-          Адаптивный сайт инклюзивного кафе с поддержкой скринридеров,
-          клавиатурной навигацией, настройками для слабовидящих
-          и продуманным пользовательским интерфейсом.
-        </p>
-
-        <div class="portfolio-tags">
-          <span>React</span>
-          <span>Vite</span>
-          <span>SCSS</span>
-          <span>WCAG 2.2</span>
-          <span>Accessibility</span>
-          <span>Responsive</span>
-        </div>
-
-        <div class="portfolio-links">
-          <a
-            href="https://disability-support-web.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="portfolio-link"
-            aria-label="Демо сайта инклюзивного кафе Лосево (откроется в новой вкладке)"
-          >
-            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-            <span>Демо</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</article>
-
-        <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="100">
           <div class="portfolio-image">
             <img src="img/all/a11y-ui-kit.png" alt="Скриншот демо-страницы a11y-ui-kit: кнопки, диалог, вкладки и поле ввода" loading="lazy">
             <div class="portfolio-overlay">
               <div class="portfolio-content">
-                <span class="portfolio-category">React</span>
+                <span class="portfolio-category">React / UI Kit</span>
                 <h3 class="portfolio-title">a11y-ui-kit</h3>
                 <p class="portfolio-desc">Доступные React-компоненты на Radix UI: клавиатурная навигация, управление фокусом и ARIA. Storybook, тесты и проверка axe.</p>
+                <p class="portfolio-shows"><strong>Показывает:</strong> компонентную архитектуру, переиспользуемый UI, ARIA и клавиатурную навигацию.</p>
                 <div class="portfolio-tags"><span>React</span><span>TypeScript</span><span>Radix UI</span><span>Storybook</span></div>
                 <div class="portfolio-links">
-                  <a href="https://a11y-ui-kit.vercel.app/" target="_blank" rel="noopener" class="portfolio-link" aria-label="Демо проекта A11y UI Kit (откроется в новой вкладке)">
+                  <a href="https://a11y-ui-kit.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-link" aria-label="Демо проекта a11y-ui-kit (откроется в новой вкладке)">
                     <i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Демо</span>
                   </a>
                 </div>
@@ -483,52 +478,25 @@
           </div>
         </article>
 
-        <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="200">
-  <div class="portfolio-image">
-    <img
-      src="img/all/subtitles.png"
-      alt="Редактор субтитров Subtitle Studio: окно видео с субтитрами и панель редактирования"
-      loading="lazy"
-    >
-
-    <div class="portfolio-overlay">
-      <div class="portfolio-content">
-        <span class="portfolio-category">UX / Accessibility</span>
-
-        <h3 class="portfolio-title">Subtitle Studio — редактор субтитров</h3>
-
-        <p class="portfolio-desc">
-          Браузерный редактор субтитров SRT и VTT с видео, проверкой читаемости,
-          отменой действий, настраиваемыми горячими клавишами и автосохранением.
-          Рассчитан на файлы из тысяч реплик и работает без сервера:
-          субтитры и видео остаются на компьютере пользователя.
-        </p>
-
-        <div class="portfolio-tags">
-          <span>React</span>
-          <span>TypeScript</span>
-          <span>Redux Toolkit</span>
-          <span>Playwright</span>
-          <span>WCAG 2.2</span>
-          <span>Accessibility</span>
-        </div>
-
-        <div class="portfolio-links">
-          <a
-            href="https://subtitle-studio-chi.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="portfolio-link"
-            aria-label="Демо редактора субтитров Subtitle Studio (откроется в новой вкладке)"
-          >
-            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-            <span>Демо</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</article>
+        <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="100">
+          <div class="portfolio-image">
+            <img src="img/all/locevo3.png" alt="Главная страница сайта инклюзивного кафе «Лосево»" loading="lazy">
+            <div class="portfolio-overlay">
+              <div class="portfolio-content">
+                <span class="portfolio-category">UX / Авторский проект</span>
+                <h3 class="portfolio-title">Лосево — инклюзивное кафе</h3>
+                <p class="portfolio-desc">Адаптивный сайт инклюзивного кафе с поддержкой скринридеров, клавиатурной навигацией, настройками для слабовидящих и продуманным пользовательским интерфейсом.</p>
+                <p class="portfolio-shows"><strong>Показывает:</strong> UX-мышление, адаптивный интерфейс, визуальный дизайн и доступность.</p>
+                <div class="portfolio-tags"><span>React</span><span>Vite</span><span>SCSS</span><span>WCAG 2.2</span><span>Responsive</span></div>
+                <div class="portfolio-links">
+                  <a href="https://disability-support-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-link" aria-label="Демо сайта инклюзивного кафе «Лосево» (откроется в новой вкладке)">
+                    <i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Демо</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <article class="portfolio-item" data-category="react" data-aos="fade-up" data-aos-delay="0">
           <div class="portfolio-image">
