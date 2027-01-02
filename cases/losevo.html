@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Кейс: сайт вымышленного инклюзивного кафе «Лосево» — доступный интерфейс на React." data-en-content="Case study: the website of the fictional inclusive Losevo Café — an accessible React interface.">
+  <title data-en="Case study: Losevo, an inclusive café">Кейс: «Лосево» — инклюзивное кафе</title>
+  <link rel="stylesheet" href="../css/lang-switch.css">
+  <link rel="stylesheet" href="case.css">
+  <script src="../js/lang-switch.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to main content">Перейти к основному содержимому</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a href="../index.html#portfolio" data-en="← Back to portfolio" data-en-href="../index.html?lang=en#portfolio">← Назад в портфолио</a>
+      <div class="lang-switch" role="group" aria-label="Язык сайта" data-en-aria-label="Site language" hidden>
+        <button type="button" data-lang="ru" lang="ru" aria-label="RU — Русский" aria-pressed="true">RU</button>
+        <button type="button" data-lang="en" lang="en" aria-label="EN — English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <p class="kicker" data-en="UX · Personal project">UX · Авторский проект</p>
+    <h1 data-en="Losevo: a café website anyone can use">«Лосево»: сайт кафе, которым удобно пользоваться каждому</h1>
+    <p class="lead" data-en="A one-page website for a fictional inclusive café near Losevo station, Leningrad Region. It is a study project about web accessibility.">Одностраничный сайт вымышленного инклюзивного кафе у станции Лосево в Ленинградской области. Учебный проект о веб-доступности.</p>
+
+    <dl class="facts">
+      <div>
+        <dt data-en="Project type">Тип проекта</dt>
+        <dd data-en="Study concept">Учебный концепт</dd>
+      </div>
+      <div>
+        <dt data-en="Technology">Технологии</dt>
+        <dd>React, TypeScript, Vite, SCSS</dd>
+      </div>
+      <div>
+        <dt data-en="Accessibility target">Ориентир доступности</dt>
+        <dd>WCAG 2.2 AA</dd>
+      </div>
+      <div>
+        <dt data-en="Languages">Языки</dt>
+        <dd data-en="Russian and English">Русский и английский</dd>
+      </div>
+    </dl>
+
+    <a class="cta" href="https://disability-support-web.vercel.app/" data-en="Open the live demo" data-en-href="https://disability-support-web.vercel.app/?lang=en" target="_blank" rel="noopener noreferrer">Открыть демо</a>
+
+    <figure>
+      <img src="img/losevo-desktop-ru.webp" data-en-src="img/losevo-desktop-en.webp" width="1280" height="800" alt="Первый экран сайта: название кафе «Лосево», кнопки бронирования и маршрута, фотография соснового леса." data-en-alt="First screen of the website: the Losevo Café name, booking and directions buttons, and a photo of a pine forest.">
+      <figcaption data-en="The first screen: the two main actions are available right away.">Первый экран: два главных действия доступны сразу.</figcaption>
+    </figure>
+
+    <h2 data-en="The task">Задача</h2>
+    <p data-en="Show a café where a guest can find out about access, the menu and the route before the visit, and send a booking request. The site should work for people who use a keyboard, need large text or high contrast, or find animation distracting.">Показать кафе так, чтобы гость ещё до визита узнал об условиях доступа, меню и дороге и отправил запрос на бронирование. Сайтом должно быть удобно пользоваться тем, кто работает с клавиатуры, кому нужен крупный текст или высокий контраст и кому мешают анимации.</p>
+
+    <h2 data-en="Design decisions">Решения</h2>
+
+    <div class="decision">
+      <h3 data-en="Display settings on the page">Настройки отображения прямо на странице</h3>
+      <p data-en="A “Low-vision view” panel offers system, light, dark and high-contrast themes, four text sizes up to 150%, link underlining, wider spacing and an option to turn animations off. The choice is saved on the device.">Панель «Версия сайта для слабовидящих» даёт системную, светлую, тёмную и контрастную темы, четыре размера текста до 150%, подчёркивание ссылок, увеличенные интервалы и отключение анимаций. Выбор сохраняется на устройстве.</p>
+    </div>
+
+    <div class="decision">
+      <h3 data-en="Keyboard and screen reader structure">Клавиатура и структура для экранных дикторов</h3>
+      <p data-en="Semantic sections, a consistent heading hierarchy, a skip link and a visible focus outline. On screens up to 1024px the navigation becomes a menu that closes with Escape, and touch targets are at least 44px.">Семантические разделы, последовательная иерархия заголовков, ссылка перехода к содержимому и заметный фокус. На экранах до 1024 px навигация превращается в меню, которое закрывается по Escape, а цели касания — не меньше 44 px.</p>
+    </div>
+
+    <div class="decision">
+      <h3 data-en="A route you can read">Маршрут, который можно прочитать</h3>
+      <p data-en="The way to the café is described in numbered steps. The map and timetable are extra tools, so the route is clear without them.">Дорога до кафе описана пошагово текстом. Карта и расписание — дополнительные инструменты, поэтому маршрут понятен и без них.</p>
+    </div>
+
+    <div class="decision">
+      <h3 data-en="An honest booking form">Честная форма бронирования</h3>
+      <p data-en="Fields have labels and hints, and guests are asked not to share diagnoses. The form prepares an email in the visitor’s own email app and says clearly that the booking is not yet confirmed.">У полей есть подписи и подсказки, а гостя просят не указывать диагнозы. Форма готовит письмо в почтовом приложении посетителя и прямо говорит, что бронь ещё не подтверждена.</p>
+    </div>
+
+    <div class="decision">
+      <h3 data-en="Two languages without losing your place">Два языка без потери места на странице</h3>
+      <p data-en="The RU / EN switch sits in the header. It translates text, screen reader labels and the booking email, and keeps the current section and the data already typed into the form.">Переключатель RU / EN стоит в шапке. Он переводит тексты, подписи для экранных дикторов и письмо бронирования, сохраняя текущий раздел и уже введённые в форму данные.</p>
+    </div>
+
+
+
+    <figure>
+      <div class="pair">
+        <img src="img/losevo-mobile-ru.webp" width="390" height="844" alt="Мобильная версия сайта на русском языке." data-en-alt="Mobile version of the website in Russian.">
+        <img src="img/losevo-mobile-en.webp" width="390" height="844" alt="Мобильная версия сайта на английском языке." data-en-alt="Mobile version of the website in English.">
+      </div>
+      <figcaption data-en="The language switch stays visible on a phone.">На телефоне переключатель языка виден сразу.</figcaption>
+    </figure>
+
+    <h2 data-en="How it was checked">Как проверялось</h2>
+    <ul>
+      <li data-en="Unit tests with Vitest and Testing Library: structure, settings panel, mobile menu, booking form and translation.">Модульные тесты на Vitest и Testing Library: структура, панель настроек, мобильное меню, форма бронирования и перевод.</li>
+      <li data-en="Browser tests with Playwright and axe: themes, keyboard use, a 320px screen with 150% text, and language switching.">Браузерные тесты на Playwright и axe: темы, работа с клавиатуры, экран 320 px с текстом 150% и переключение языка.</li>
+    </ul>
+
+    <h2 data-en="Limitations">Ограничения</h2>
+    <p data-en="The café is fictional, so its physical accessibility features are design proposals. Full WCAG 2.2 AA conformance is not claimed: that needs a manual audit with NVDA or VoiceOver, zoom up to 200–400%, forced colours and testing with users. Booking has no server side.">Кафе вымышленное, поэтому физические условия доступности — проектные предложения. Полное соответствие WCAG 2.2 AA не заявляется: для этого нужен ручной аудит с NVDA или VoiceOver, увеличением до 200–400%, режимом принудительных цветов и тестированием с пользователями. Серверной части у бронирования нет.</p>
+  </main>
+</body>
+</html>

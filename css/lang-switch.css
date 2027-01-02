@@ -1,0 +1,51 @@
+.lang-switch {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 2px;
+  border: 2px solid currentcolor;
+  border-radius: 999px;
+}
+
+.lang-switch[hidden] {
+  display: none;
+}
+
+.lang-switch button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lang-switch button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.lang-switch button:focus-visible {
+  outline: 3px solid #ffb000;
+  outline-offset: 4px;
+}
+
+/* Цвета выбранного языка можно заменить на фирменные цвета портфолио. */
+.lang-switch button[aria-pressed='true'] {
+  background: var(--lang-switch-active-bg, #19543f);
+  color: var(--lang-switch-active-text, #ffffff);
+}
+
+@media (forced-colors: active) {
+  .lang-switch button[aria-pressed='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

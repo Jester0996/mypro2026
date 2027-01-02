@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Почему кнопка с disabled теряет фокус во время сохранения и как это решено в a11y-ui-kit: сравнение до и после, код и тесты.">
+  <meta name="author" content="Николай Перевезенцев">
+  <meta name="theme-color" content="#020617">
+  <link rel="canonical" href="https://jester0996.github.io/portf2/cases/a11y-ui-kit.html">
+  <link rel="alternate" hreflang="ru" href="https://jester0996.github.io/portf2/cases/a11y-ui-kit.html">
+  <link rel="alternate" hreflang="en" href="https://jester0996.github.io/portf2/en/cases/a11y-ui-kit.html">
+  <link rel="alternate" hreflang="x-default" href="https://jester0996.github.io/portf2/en/cases/a11y-ui-kit.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://jester0996.github.io/portf2/cases/a11y-ui-kit.html">
+  <meta property="og:title" content="a11y-ui-kit — кейс: кнопка загрузки и фокус | Николай Перевезенцев">
+  <meta property="og:description" content="Почему кнопка с disabled теряет фокус во время сохранения и как это решено в a11y-ui-kit: сравнение до и после, код и тесты.">
+  <meta property="og:image" content="https://jester0996.github.io/portf2/img/og-ru.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>a11y-ui-kit — кейс: кнопка загрузки и фокус | Николай Перевезенцев</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header" id="header">
+    <div class="header-container">
+      <a href="../index.html" class="logo" aria-label="NP — Николай Перевезенцев, на главную">
+        <span class="logo-bracket" aria-hidden="true">&lt;</span>
+        <span class="logo-text" aria-hidden="true">NP</span>
+        <span class="logo-bracket" aria-hidden="true">/&gt;</span>
+      </a>
+
+      <nav class="navbar" id="navbar" aria-label="Главное меню">
+        <a href="../index.html#home" class="nav-link">Главная</a>
+        <a href="../index.html#about" class="nav-link">Обо мне</a>
+        <a href="../index.html#skills" class="nav-link">Навыки</a>
+        <a href="../index.html#timeline" class="nav-link">Путь</a>
+        <a href="../index.html#portfolio" class="nav-link active">Портфолио</a>
+        <a href="../index.html#contact" class="nav-link">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="Язык сайта">
+          <a class="lang-switch__link" href="a11y-ui-kit.html" lang="ru" hreflang="ru" aria-current="true" data-lang-link>RU<span class="sr-only"> — русская версия</span></a>
+          <a class="lang-switch__link" href="../en/cases/a11y-ui-kit.html" lang="en" hreflang="en" data-lang-link>EN<span class="sr-only"> — English version</span></a>
+        </nav>
+        <button class="menu-toggle" id="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navbar">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <div class="container">
+      <a class="case-back" href="../index.html#portfolio"><i class="fas fa-arrow-left" aria-hidden="true"></i> Все проекты</a>
+
+      <p class="featured-project__badge">Кейс: доступность</p>
+      <h1>a11y-ui-kit: кнопка загрузки, которая не теряет фокус</h1>
+      <p class="case-lead">Одно решение в компоненте Button: почему во время сохранения кнопка получает <code>aria-disabled</code>, а не <code>disabled</code>, и чем это проверено.</p>
+
+      <dl class="case-meta">
+        <div><dt>Компонент</dt><dd>Button</dd></div>
+        <div><dt>Проект</dt><dd>UI Kit на React, в разработке</dd></div>
+        <div><dt>Проверено</dt><dd>Клавиатура в Chrome 159, автотесты</dd></div>
+        <div><dt>Скринридер</dt><dd>Пока не проверялось</dd></div>
+      </dl>
+      <div class="portfolio-tags" style="justify-content:flex-start"><span>React</span><span>TypeScript</span><span>Radix UI</span><span>Storybook</span><span>Vitest</span></div>
+      <div class="case-actions">
+        <a class="btn btn-primary" href="https://a11y-ui-kit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Открыть демо (в новой вкладке)"><span>Открыть демо</span><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+        <a class="btn btn-outline" href="../index.html#contact"><span>Связаться</span><i class="fas fa-paper-plane" aria-hidden="true"></i></a>
+      </div>
+
+      <nav class="case-toc" aria-label="Содержание кейса"><ul><li><a href="#before-after">До и после</a></li><li><a href="#problem">Проблема</a></li><li><a href="#analysis">Анализ</a></li><li><a href="#options">Варианты</a></li><li><a href="#solution">Решение</a></li><li><a href="#code">Код</a></li><li><a href="#testing">Проверка</a></li><li><a href="#stack">Технологии</a></li><li><a href="#limits">Ограничения</a></li></ul></nav>
+
+      <section id="before-after" aria-labelledby="h-before-after">
+        <h2 id="h-before-after">До и после: один экран, только клавиатура</h2>
+        <p>Tab до кнопки «Сохранить», затем Enter. Снимки сделаны во время сохранения.</p>
+        <figure>
+          <img src="../img/cases/a11y-ui-kit/before-disabled.png" width="1296" height="448" alt="До: во время сохранения у кнопки «Сохранить» нет рамки фокуса, она бледная, как недоступная">
+          <figcaption><strong>До.</strong> <code>disabled</code>: рамка фокуса исчезла.</figcaption>
+        </figure>
+        <figure>
+          <img src="../img/cases/a11y-ui-kit/after-aria-disabled.png" width="1296" height="448" alt="После: кнопка «Сохранить» с индикатором загрузки обведена рамкой фокуса">
+          <figcaption><strong>После.</strong> <code>aria-disabled</code>: фокус на кнопке.</figcaption>
+        </figure>
+        <div class="case-table" role="region" aria-label="Проход клавиатурой до и после" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Что происходит</th><th scope="col">До: <code>disabled</code></th><th scope="col">После: <code>aria-disabled</code></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Фокус после Enter</th><td>Уходит на <code>body</code>, рамки нет</td><td>Остаётся на кнопке, рамка видна</td></tr>
+              <tr><th scope="row">Ещё раз Space</th><td>Страница прокручивается вниз</td><td>Ничего не происходит</td></tr>
+              <tr><th scope="row">Сохранение закончилось</th><td>Фокус не вернулся</td><td>Фокус на кнопке</td></tr>
+              <tr><th scope="row">Повторные нажатия</th><td>Сохранение запущено один раз</td><td>Сохранение запущено один раз</td></tr>
+              <tr><th scope="row">Tab во время сохранения</th><td>Следующая кнопка: «Удалить проект»</td><td>Следующая кнопка: «Удалить проект»</td></tr>
+              <tr><th scope="row">Кнопка в дереве доступности Chrome</th><td>Недоступна, не в фокусе</td><td>Недоступна, в фокусе</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="case-note">«До» — не прежняя версия Kit, а распространённый вариант <code>disabled={isLoading}</code>, воспроизведённый для сравнения: в двух сборках отличается только способ блокировки кнопки.</p>
+      </section>
+
+      <section id="problem" aria-labelledby="h-problem">
+        <h2 id="h-problem">1. Проблема</h2>
+        <p>Человек, который работает без мыши, нажимает «Сохранить» — и в этот момент перестаёт видеть, где он находится. После сохранения фокус не возвращается, а повторный Space прокручивает страницу.</p>
+        <p>Следующий Tab идёт дальше по странице, а не в начало. Поэтому ошибку легко пропустить: с мышью её не видно совсем.</p>
+        <p>Для скринридера кнопка тоже перестаёт быть элементом в фокусе. Что именно он произнесёт в этот момент, ещё не проверено.</p>
+      </section>
+
+      <section id="analysis" aria-labelledby="h-analysis">
+        <h2 id="h-analysis">2. Почему так происходит</h2>
+        <p>По <a href="https://html.spec.whatwg.org/multipage/interaction.html">стандарту HTML</a> элемент с <code>disabled</code> не может быть в фокусе. Если атрибут появляется на кнопке, которая уже в фокусе, браузер при следующей отрисовке переносит фокус на документ.</p>
+        <p>Есть ловушка и для тестов: jsdom фокус не снимает. Тест с одной проверкой <code>toHaveFocus()</code> проходит даже на сломанной кнопке.</p>
+      </section>
+
+      <section id="options" aria-labelledby="h-options">
+        <h2 id="h-options">3. Какие были варианты</h2>
+        <div class="case-table" role="region" aria-label="Рассмотренные варианты" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Вариант</th><th scope="col">Плюс</th><th scope="col">Минус</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>disabled</code> на время загрузки</th><td>Браузер сам блокирует клик и отправку формы</td><td>Фокус уходит с кнопки</td></tr>
+              <tr><th scope="row"><code>disabled</code> и вернуть фокус кодом</th><td>Блокировка остаётся встроенной</td><td>Во время загрузки фокуса всё равно нет; возврат может выдернуть человека из места, куда он уже перешёл</td></tr>
+              <tr><th scope="row">Кнопка активна, защита в коде приложения</th><td>Фокус на месте</td><td>Помнить о защите нужно на каждом экране; кнопка не объявлена недоступной</td></tr>
+              <tr><th scope="row"><strong><code>aria-disabled</code> и блокировка внутри Button</strong> (выбрано)</th><td>Фокус на месте, состояние передаётся, блокировка написана один раз</td><td>Блокировку и стили нужно писать и тестировать самим</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="solution" aria-labelledby="h-solution">
+        <h2 id="h-solution">4. Почему выбран aria-disabled</h2>
+        <p>Кнопка остаётся тем же фокусируемым элементом, а вспомогательные технологии получают состояние «недоступна». <code>aria-busy</code> отмечает, что идёт процесс.</p>
+        <p>Начало и результат сохранения выводятся в <code>&lt;output&gt;</code> — это статусное сообщение, которое можно объявить без перемещения фокуса (<a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">WCAG 4.1.3</a>).</p>
+        <p>Цена решения: <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled">атрибут ничего не блокирует сам</a>, поэтому блокировка и стили пишутся вручную. В Kit это сделано один раз, внутри Button.</p>
+        <p>Обычный <code>disabled</code> остаётся для действий, недоступных с самого начала. <a href="https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/">ARIA Authoring Practices</a> советуют <code>aria-disabled</code>, когда элемент должен оставаться обнаружимым. Состояние загрузки там отдельно не разбирается — это вывод для нашего случая.</p>
+      </section>
+
+      <section id="code" aria-labelledby="h-code">
+        <h2 id="h-code">5. Как это выглядит в коде</h2>
+        <p>Нативный <code>disabled</code> берётся только из одноимённого пропа. Загрузка добавляет <code>aria-disabled</code> и <code>aria-busy</code>, а обработчик отменяет нажатие.</p>
+        <pre role="region" aria-label="Код компонента Button" tabindex="0"><code>const isAriaDisabled = ariaDisabled === true || ariaDisabled === "true";
+
+const isInteractionDisabled = disabled || isLoading || isAriaDisabled;
+
+const handleClick = (event: MouseEvent&lt;HTMLButtonElement&gt;) =&gt; {
+  if (isInteractionDisabled) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
+
+  onClick?.(event);
+};
+
+return (
+  &lt;button
+    {...props}
+    type={type}
+    disabled={disabled}
+    className={cx(styles.button, styles[variant], styles[size], className)}
+    aria-busy={isLoading ? true : ariaBusy}
+    aria-disabled={isLoading ? true : ariaDisabled}
+    onClick={handleClick}
+  &gt;
+    {isLoading &amp;&amp; &lt;span className={styles.spinner} aria-hidden="true" /&gt;}
+
+    {children}
+  &lt;/button&gt;
+);</code></pre>
+        <p><code>preventDefault()</code> здесь обязателен. Без него Enter в текстовом поле отправляет форму, даже если у кнопки отправки стоит <code>aria-disabled</code>. Проверено в Chrome: с обычной такой кнопкой форма отправилась, с Button из Kit — нет.</p>
+        <p>Кнопка в загрузке не бледнеет: вместо этого виден индикатор и курсор ожидания.</p>
+        <pre role="region" aria-label="Стили состояния загрузки" tabindex="0"><code>.button[aria-disabled="true"]:not([aria-busy="true"]) {
+  opacity: 0.5;
+}
+
+.button[aria-busy="true"] {
+  cursor: progress;
+}</code></pre>
+      </section>
+
+      <section id="testing" aria-labelledby="h-testing">
+        <h2 id="h-testing">6. Как проверен результат</h2>
+        <h3>Клавиатура</h3>
+        <p>Две сборки демо-экрана пройдены в Chrome 159 (headless) одним и тем же сценарием. Результат — в таблице выше.</p>
+        <h3>Автотесты</h3>
+        <ul>
+          <li>Модульный тест перехода в загрузку: фокус на месте, <code>disabled</code> не появился, сохранение запущено один раз.</li>
+          <li>Модульный тест: Enter в поле формы не отправляет её во время загрузки.</li>
+          <li>Сценарий Storybook повторяет переход в настоящем браузере.</li>
+        </ul>
+        <p>Тесты проверены «на поломке»: тесты перехода падают на варианте с <code>disabled</code>, тесты отправки формы — без <code>preventDefault()</code>.</p>
+        <pre role="region" aria-label="Фрагмент модульного теста" tabindex="0"><code>await user.tab();
+await user.keyboard("{Enter}");
+
+expect(button).toHaveAttribute("aria-busy", "true");
+expect(button).not.toBeDisabled();
+expect(button).toHaveFocus();
+
+await user.keyboard("{Enter}");
+await user.keyboard(" ");
+await user.click(button);
+
+expect(onSave).toHaveBeenCalledTimes(1);</code></pre>
+        <h3>Скринридер</h3>
+        <p>Пока не проверялось. Дерево доступности показывает, что браузер передаёт вспомогательным технологиям, но не то, что человек услышит. Нужно проверить в NVDA и VoiceOver, объявляются ли состояние кнопки, начало и конец сохранения.</p>
+      </section>
+
+      <section id="stack" aria-labelledby="h-stack">
+        <h2 id="h-stack">Что сделано с каждой технологией</h2>
+        <div class="case-table" role="region" aria-label="Инструменты и что ими сделано" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Технология</th><th scope="col">Что сделано</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">React 19</th><td>Button с состоянием загрузки, Dialog, Tabs и Tooltip из составных частей, TextField, где подпись, подсказка и ошибка связаны с полем через <code>useId</code>.</td></tr>
+              <tr><th scope="row">TypeScript</th><td>Типы, которые не дают забыть о доступности: у TextField обязательна подпись, а TabsList не соберётся без <code>aria-label</code> или <code>aria-labelledby</code>.</td></tr>
+              <tr><th scope="row">Radix UI</th><td>Основа для Dialog (фокус внутри окна, Esc, возврат на кнопку открытия), Tabs (стрелки, Home, End) и Tooltip (открытие по фокусу, закрытие по Esc). Поверх — стили, типы и имя кнопки закрытия.</td></tr>
+              <tr><th scope="row">CSS Modules</th><td>Дизайн-токены, варианты и размеры кнопки, заметная рамка <code>:focus-visible</code>, отключение анимации при <code>prefers-reduced-motion</code>.</td></tr>
+              <tr><th scope="row">Storybook</th><td>Документация компонентов и сценарии <code>play</code>, которые нажимают клавиши в настоящем браузере. Аддон a11y настроен так, что нарушение доступности проваливает тест.</td></tr>
+              <tr><th scope="row">Vitest, Testing Library</th><td>Тесты поведения: фокус, клавиши, отправка формы, возврат фокуса после диалога.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="limits" aria-labelledby="h-limits">
+        <h2 id="h-limits">Что ещё не проверено</h2>
+        <ul>
+          <li>Скринридеры и тестирование с людьми, которые ими пользуются.</li>
+          <li>Firefox, Safari и мобильные браузеры.</li>
+          <li>WCAG 2.2 AA — цель проекта, а не заявление о соответствии.</li>
+        </ul>
+      </section>
+
+      <div class="case-actions" style="margin-top:4rem">
+        <a class="btn btn-outline" href="../index.html#portfolio"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>Все проекты</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0">
+        <p>© 2026 Николай Перевезенцев</p>
+        <p><a href="https://t.me/jes0809" target="_blank" rel="noopener">Telegram: @jes0809</a></p>
+        <p><a href="mailto:nnaarraa@mail.ru">nnaarraa@mail.ru</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top" type="button" aria-label="Наверх">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    <svg class="scroll-progress" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2"></circle>
+    </svg>
+  </button>
+  <script src="../js/main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
